@@ -28,7 +28,7 @@ if (ring) {
     render();
   }
 
-  let rot = 0, vel = 0, target = null, dragging = false, moved = false, hover = false, last = -1, idleUntil = 0, prev = performance.now();
+  let rot = 0, vel = 0, target = null, dragging = false, moved = false, last = -1, idleUntil = 0, prev = performance.now();
   const AUTO = -6; // degrees per second
   // coming back from a service page: put the page and the carousel where the visitor left them
   const navType = performance.getEntriesByType('navigation')[0]?.type;
@@ -66,7 +66,7 @@ if (ring) {
     if (!dragging) {
       if (target !== null) { rot += (target - rot) * Math.min(1, dt * 7); if (Math.abs(target - rot) < .05) { rot = target; target = null; } }
       else if (Math.abs(vel) > .01) { rot += vel; vel *= Math.pow(.92, dt * 60); }
-      else if (!hover && now > idleUntil) rot += AUTO * dt;
+      else if (now > idleUntil) rot += AUTO * dt; // keeps turning slowly unless someone is steering it
     }
     render(); requestAnimationFrame(tick);
   }
@@ -93,9 +93,16 @@ if (ring) {
     });
     const end = () => { down = false; if (!dragging) return; dragging = false; stage.classList.remove('drag'); idleUntil = performance.now() + 3000; setTimeout(() => moved = false, 0); };
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => stage.addEventListener(ev, end));
-    // no sideways-wheel turning: a two-finger sideways swipe belongs to the browser (back / forward)
-    stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
-    stage.addEventListener('pointerleave', () => hover = false);
+    // sideways trackpad scroll turns the ring only over the carousel; elsewhere it stays the browser's back / forward swipe
+    // (window capture, so it runs before Lenis and the page-wide swipe guard further down)
+    addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || !stage.contains(e.target)) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      target = null; vel = 0; rot -= e.deltaX * k() * .6; idleUntil = performance.now() + 2500;
+    }, { capture: true, passive: false });
+    // links are draggable by default: without this the browser drags a ghost of one card instead of turning the ring
+    cards.forEach(c => c.draggable = false);
+    stage.addEventListener('dragstart', e => e.preventDefault());
     requestAnimationFrame(tick);
   }
   addEventListener('resize', layout);

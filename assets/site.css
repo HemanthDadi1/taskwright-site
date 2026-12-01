@@ -865,3 +865,11 @@ html.lenis,html.lenis body{height:auto}
  .c3d .ring .card{--w:66vw;transform:rotateY(calc(var(--i) * var(--step))) translateZ(var(--r));backface-visibility:hidden}
  .c3d .mini{display:none}
 }
+/* line drawing behind the mockup: big, cropped off the corner, quiet */
+.ftile{position:relative;isolation:isolate}
+.ftile .fart{position:absolute;z-index:-1;width:78%;right:-14%;bottom:-22%;color:#111;opacity:.13;transform:rotate(-8deg);pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.acc.feat:hover .fart,.acc.icard:hover .fart{transform:rotate(-3deg) scale(1.04)}
+.acc.feat.flip .ftile .fart{right:auto;left:-14%;transform:rotate(8deg)}.acc.feat.flip:hover .fart{transform:rotate(3deg) scale(1.04)}
+.acc.icard[open] .ftile .fart{width:48%;bottom:-30%}
+.c3d .stage{-webkit-user-select:none;user-select:none}.c3d .ring .card{-webkit-user-drag:none}
+.acc.icard .ftile .fart{width:62%;right:-6%;bottom:-14%}
