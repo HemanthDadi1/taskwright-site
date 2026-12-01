@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+.floor{position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
 img{max-width:100%}
 a{color:inherit}
 a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -989,9 +989,9 @@ html.lenis,html.lenis body{height:auto}
 .who .sec-top{margin-bottom:0}.who .strew{margin-top:clamp(28px,4vw,48px)}.who .marq{margin-top:clamp(28px,4vw,48px)}
 /* subtle 3D background: a perspective floor grid that recedes toward the horizon and drifts with scroll */
 body{position:relative}
-body::before{content:"";position:fixed;inset:auto -50% -10% -50%;height:70vh;z-index:-1;pointer-events:none;
- background-image:linear-gradient(var(--gridc) 1px,transparent 1px),linear-gradient(90deg,var(--gridc) 1px,transparent 1px);background-size:72px 72px;background-position:0 var(--sy,0px);
- transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;
+.bgfloor{position:fixed;inset:auto -50% -10% -50%;height:70vh;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(var(--gridc) 1px,transparent 1px),linear-gradient(90deg,var(--gridc) 1px,transparent 1px);background-size:72px 72px;
+ transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;will-change:background-position;contain:strict;
  -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 45%,transparent 90%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 45%,transparent 90%)}
 :root{--gridc:rgba(17,17,17,.07)}
 @media (prefers-color-scheme:dark){:root{--gridc:rgba(255,255,255,.06)}}
@@ -999,3 +999,5 @@ body::before{content:"";position:fixed;inset:auto -50% -10% -50%;height:70vh;z-i
 .who .shot .seam .obj .bubble{font-size:1.18em}
 .who .shot .seam .obj .kv{gap:.6em;align-items:baseline}.who .shot .seam .obj .kv{flex-wrap:wrap}.who .shot .seam .obj .kv b{margin-left:auto}
 @media (max-width:760px){.who .shot .seam .obj{--u:min(80cqw,92cqh - 40px)}}
+
+body{transition:background-color .45s ease,color .45s ease}

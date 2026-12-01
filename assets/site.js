@@ -270,7 +270,8 @@ if (!reducedMo && 'IntersectionObserver' in window) {
   const RV = [['.sec-top .h-lg', 'up'], ['.sec-top .aside', 'right'], ['.mcp', 'up'],
     ['.bx', 'pop'], ['.rowlink', 'left'], ['.faq details', 'up'], ['.st-tabs button', 'up'], ['.pin .feed', 'up'],
     ['.who .shot', 'flip3d'], ['.giant', 'up'], ['.band', 'tilt'], ['.tgrid > *', 'pop'], ['.grid3 > *', 'pop'], ['.acc:not(.icard)', 'up'], ['.steps > *', 'left'], ['.person', 'pop'], ['.phead .txt', 'left'], ['.hero-card', 'pop']];
-  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: '0px 0px -6% 0px', threshold: .12 });
+  // the 3D flip only plays on the way in; flipping cards back out while they are still half on screen looked glitchy
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.target.dataset.rv === 'flip3d') { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } } else e.target.classList.toggle('on', e.isIntersecting); }), { rootMargin: '0px 0px -6% 0px', threshold: .12 });
   RV.forEach(([sel, kind]) => document.querySelectorAll(sel).forEach(el => {
     if (el.closest('.c3d')) return;
     el.classList.add('rv'); el.dataset.rv = kind;
@@ -375,5 +376,8 @@ document.querySelectorAll('.who .strew > .shot').forEach(c => {
 });
 // background floor grid drifts slowly as the page scrolls
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let q = false; addEventListener('scroll', () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; document.body.style.setProperty('--sy', (scrollY * .35).toFixed(0) + 'px'); }); }, { passive: true });
+  // its own layer: setting a variable on <body> every frame restyled the whole page and made scrolling stutter
+  const floor = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'bgfloor' }));
+  floor.setAttribute('aria-hidden', 'true');
+  let q = false; addEventListener('scroll', () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; floor.style.backgroundPosition = '0 ' + (scrollY * .35 % 72).toFixed(1) + 'px'; }); }, { passive: true });
 }
