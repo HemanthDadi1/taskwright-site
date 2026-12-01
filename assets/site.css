@@ -797,3 +797,10 @@ html.lenis,html.lenis body{height:auto}
 @media (max-width:520px){.c3d .ring .card{--w:60vw}}
 .c3d > *{min-width:0}.hx-name{overflow:hidden}
 @media (max-width:760px){.c3d .hint{display:none}}
+/* v3: name sits at the bottom of the opening, just before "AI that does the work"; carousel gets its room back */
+.c3d{grid-template-rows:auto auto auto;align-content:center}
+.c3d .ring .card{--w:clamp(220px,22vw,340px)}
+.c3d .word{font-size:clamp(3rem,9vw,8.5rem)}
+.hx-top{padding-top:clamp(36px,5vw,72px)}
+.hx-name{transform:translateY(calc(var(--hx,0) * -40px));opacity:1}
+@media (max-width:520px){.c3d .ring .card{--w:64vw}}
