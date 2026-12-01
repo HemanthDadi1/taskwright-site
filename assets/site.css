@@ -1060,3 +1060,7 @@ body{transition:background-color .45s ease,color .45s ease}
 .sc-more{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:24px 0 clamp(40px,6vw,80px);border-top:1px solid var(--line)}
 .sc-more a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--paper)}.sc-more a:hover{border-color:var(--ink)}
 .sc-hero .h-xl{font-size:clamp(2.6rem,7.4vw,7rem)}.mo-vis .obj.chat{box-shadow:none;background:none}
+.mailpop{position:fixed;z-index:80;display:grid;min-width:230px;padding:8px;border-radius:14px;background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 24px 50px -20px rgba(0,0,0,.4)}
+.mailpop b{font:600 .78rem var(--body);color:var(--muted);padding:6px 10px 8px}
+.mailpop a,.mailpop button{all:unset;cursor:pointer;padding:10px;border-radius:9px;font:500 .95rem var(--body)}
+.mailpop a:hover,.mailpop button:hover,.mailpop a:focus-visible,.mailpop button:focus-visible{background:var(--tile)}

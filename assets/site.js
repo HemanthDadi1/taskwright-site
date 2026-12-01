@@ -381,3 +381,31 @@ document.querySelectorAll('.who .strew > .shot').forEach(c => {
 { const mos = [...document.querySelectorAll('.mo')];
   if (mos.length) { const f = () => { const m = innerHeight * .62; mos.forEach(el => { const r = el.getBoundingClientRect(); el.classList.toggle('on', r.top + r.height * .35 < m); }); };
     addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f(); } }
+
+// email links: many people have no mail app set up (and previews block mailto), so offer a choice instead of a dead click
+{ let pop = null;
+  const close = () => { if (pop) { pop.remove(); pop = null; } };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="mailto:"]');
+    if (!a) { if (pop && !pop.contains(e.target)) close(); return; }
+    e.preventDefault(); close();
+    const u = new URL(a.href.replace('mailto:', 'http://x/?to=').replace('?subject', '&subject'));
+    const to = u.searchParams.get('to'), sub = u.searchParams.get('subject') || '';
+    const q = encodeURIComponent, opts = [
+      ['Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=${q(to)}&su=${q(sub)}`],
+      ['Outlook', `https://outlook.office.com/mail/deeplink/compose?to=${q(to)}&subject=${q(sub)}`],
+      ['Mail app on this device', a.href],
+      ['Copy address', null]];
+    pop = document.createElement('div'); pop.className = 'mailpop'; pop.setAttribute('role', 'menu');
+    pop.innerHTML = '<b>Email us with</b>' + opts.map(([t, h], i) => h ? `<a role="menuitem" href="${h}" ${i < 2 ? 'target="_blank" rel="noopener"' : ''}>${t}</a>` : `<button role="menuitem" type="button">${t}</button>`).join('');
+    pop.querySelector('button').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(to) : Promise.reject()).then(() => pop.querySelector('button').textContent = 'Copied ✓').catch(() => pop.querySelector('button').textContent = to); };
+    pop.querySelectorAll('a').forEach(l => l.addEventListener('click', ev => { if (l.href.startsWith('mailto:')) { ev.preventDefault(); location.href = l.href; } setTimeout(close, 50); }));
+    document.body.appendChild(pop);
+    const r = a.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left)) + 'px';
+    pop.style.top = (r.bottom + h + 12 < innerHeight ? r.bottom + 8 : r.top - h - 8) + 'px';
+    pop.querySelector('a').focus();
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  addEventListener('scroll', close, { passive: true });
+}
