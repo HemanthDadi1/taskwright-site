@@ -376,3 +376,8 @@ document.querySelectorAll('.who .strew > .shot').forEach(c => {
 });
 // background floor grid: still on purpose. Moving it every scroll frame repainted a huge 3D layer and made scrolling stutter
 { const floor = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'bgfloor' })); floor.setAttribute('aria-hidden', 'true'); }
+
+// sample scenario pages: each moment turns to "With us" once it reaches the lower part of the screen, and back on the way up
+{ const mos = [...document.querySelectorAll('.mo')];
+  if (mos.length) { const f = () => { const m = innerHeight * .62; mos.forEach(el => { const r = el.getBoundingClientRect(); el.classList.toggle('on', r.top + r.height * .35 < m); }); };
+    addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f(); } }
