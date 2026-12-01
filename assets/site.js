@@ -226,7 +226,7 @@ if (stepper) {
   const hdr0 = document.querySelector('.top'), root = document.documentElement;
   const setHdr = () => root.style.setProperty('--hdr', hdr0.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
   // tone: the section crossing the middle of the screen decides dark or light
-  const toned = [...document.querySelectorAll('[data-tone]')], osDark = matchMedia('(prefers-color-scheme: dark)');
+  const hero = document.querySelector('.c3d'), toned = [...document.querySelectorAll('[data-tone]')], osDark = matchMedia('(prefers-color-scheme: dark)');
   const pin = document.getElementById('pin'), lines = pin ? [...pin.querySelectorAll('.ln > span')] : [];
   const drift = [...document.querySelectorAll('[data-speed]')], band0 = document.querySelector('.band');
   if (band0 && !reducedMo) band0.classList.add('reveal');
@@ -247,6 +247,8 @@ if (stepper) {
     // dark sections only in dark mode; light mode stays light throughout
     if (toned.length) document.body.classList.toggle('dark', osDark.matches && toned.some(s => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }));
     if (reducedMo) return;
+    // opening screen eases back as you scroll away from it
+    if (hero) { const r = hero.getBoundingClientRect(); hero.style.setProperty('--hx', clamp01(-r.top / Math.max(1, r.height)).toFixed(3)); }
     if (pin) { const r = pin.getBoundingClientRect(); pinT = clamp01(-r.top / Math.max(1, r.height - vh)); if (!easing) { easing = true; requestAnimationFrame(ease); } }
     // parallax: each [data-speed] element drifts by its parent's distance from mid-screen (parent, so the drift never feeds back; smaller on phones)
     const k = innerWidth < 760 ? .5 : 1;

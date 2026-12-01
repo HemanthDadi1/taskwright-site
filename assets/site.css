@@ -749,3 +749,22 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .lenis.lenis-stopped{overflow:hidden}
 .lenis.lenis-smooth iframe{pointer-events:none}
+/* opening screen frame: corner labels, giant name, scroll cue; eases back on scroll (--hx 0..1) */
+.c3d{min-height:calc(100svh - var(--hdr,68px));padding-bottom:clamp(40px,9vw,140px)}
+.hx-top{position:relative;z-index:6;display:flex;justify-content:space-between;align-items:start;gap:24px;padding-top:clamp(8px,1.5vw,18px)}
+.hx-tag{font:500 .9rem var(--body);color:var(--muted);display:flex;align-items:center;gap:8px}
+.hx-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hx-line{margin:0;max-width:30ch;text-align:right;font:500 clamp(1rem,1.4vw,1.2rem)/1.35 var(--body)}
+.hx-line a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+.hx-mark{position:absolute;z-index:0;left:0;right:0;bottom:calc(-.2em - var(--hx,0) * 60px);margin:0;text-align:center;font:900 clamp(4rem,17.5vw,17rem)/.8 var(--display);letter-spacing:-.05em;color:var(--ink);opacity:.07;white-space:nowrap;pointer-events:none;user-select:none}
+.c3d .carousel,.c3d .cword{transform:translateY(calc(var(--hx,0) * -70px)) scale(calc(1 - var(--hx,0) * .1));opacity:calc(1 - var(--hx,0) * .8);transform-origin:50% 40%;will-change:transform}
+.c3d .hint{display:flex;flex-direction:column;align-items:end;gap:4px}
+.hx-scroll{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:500}
+.hx-scroll i{width:1px;height:22px;background:linear-gradient(var(--ink) 50%,transparent 0) 0 0/1px 200%;animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{to{background-position:0 -200%}}
+@media (max-width:760px){.hx-top{flex-direction:column;gap:6px}.hx-line{text-align:left}.hx-mark{font-size:22vw}}
+@media (prefers-reduced-motion:reduce){.hx-scroll i{animation:none}}
+.c3d{padding-bottom:calc(min(17.5vw,17rem) * .78)}
+.hx-mark{bottom:calc(-.12em + var(--hx,0) * 40px)}
+.hx-line{max-width:36ch}
+@media (max-width:760px){.c3d{padding-bottom:20vw}}
