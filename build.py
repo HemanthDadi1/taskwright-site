@@ -334,7 +334,7 @@ def band(title='Hand off the <em>first task.</em>', text="Tell us what eats your
 def footer():
     svc = "".join(f'<a href="{s["slug"]}.html">{s["name"]}</a>' for s in SERVICES)
     return f'''</main><footer><div class="wrap">
-<div class="brand"><a class="logo" href="index.html"><i aria-hidden="true"></i>{NAME.upper()}</a><p class="meta" style="margin-top:10px"><a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a><br>Based in the United States. © 2026. Taskwright is a working name.</p></div>
+<div class="brand"><a class="logo" href="index.html"><i aria-hidden="true"></i>{NAME.upper()}</a><p class="meta" style="margin-top:10px"><a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}?subject=Hello%20Taskwright">Email us</a><br>Based in the United States. © 2026. Taskwright is a working name.</p></div>
 <nav aria-label="Services"><span class="meta">Services</span><a href="services.html">All services</a>{svc}</nav>
 <nav aria-label="Company"><span class="meta">Company</span><a href="solutions.html">Sample solutions</a><a href="industries.html">Industries</a><a href="about.html#process">How we work</a><a href="about.html">About</a></nav>
 <nav aria-label="Help"><span class="meta">Help</span><a href="faq.html">FAQ</a><a href="technical.html">Technical overview</a><a href="contact.html">Contact</a></nav>
@@ -683,7 +683,7 @@ page("contact.html", f"Contact · {NAME}", "Book a consultation.", "contact.html
 <div class="wrap"><section class="phead"><div class="txt"><h1 class="h-xl cond">Let's <em>talk.</em></h1>
 <p class="lede">Tell us what eats your week. We'll suggest the first task worth handing off.</p>
 <div class="actions"><a class="cta" {BOOK_ATTR}>Book a consultation <span aria-hidden="true">→</span></a></div></div>
-<dl class="contact-list" id="contact"><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd><dt>Phone</dt><dd><a href="tel:{PHONE_TEL}">{PHONE}</a></dd><dt>Booking</dt><dd><a {BOOK_ATTR}>Pick a time on Google Calendar</a></dd><dt>Based in</dt><dd>United States</dd></dl>
+<dl class="contact-list" id="contact"><dt>Email</dt><dd><a href="mailto:{EMAIL}?subject=Hello%20Taskwright">Send us an email</a></dd><dt>Phone</dt><dd><a href="tel:{PHONE_TEL}">{PHONE}</a></dd><dt>Booking</dt><dd><a {BOOK_ATTR}>Pick a time on Google Calendar</a></dd><dt>Based in</dt><dd>United States</dd></dl>
 </section></div>''')
 
 # ---- sample scenario pages (one per industry; data in samples.py) ----
