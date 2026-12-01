@@ -351,3 +351,17 @@ document.querySelectorAll('.srow > summary').forEach(sm => {
     sm.style.setProperty('--rz', Math.max(-6, Math.min(6, (e.clientX - lastX) * .4)) + 'deg'); lastX = e.clientX;
   });
 });
+
+// 3D tilt: a tile leans toward the pointer and a glare follows it (mouse only, off for reduced motion)
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.belief4, .grid3 > a.tile, .hero-card').forEach(el => el.setAttribute('data-tilt', ''));
+  document.querySelectorAll('[data-tilt]').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.classList.add('tilting');
+      el.style.setProperty('--tx', (x * 2 - 1).toFixed(3)); el.style.setProperty('--ty', (y * 2 - 1).toFixed(3));
+      el.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); el.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+    });
+    el.addEventListener('pointerleave', () => { el.classList.remove('tilting'); ['--tx', '--ty', '--gx', '--gy'].forEach(v => el.style.removeProperty(v)); });
+  });
+}

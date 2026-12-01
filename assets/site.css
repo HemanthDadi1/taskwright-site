@@ -913,3 +913,21 @@ html.lenis,html.lenis body{height:auto}
 /* drawing as a clean icon chip in the free top-left corner, never behind the mockup */
 .ftile .fart,.acc.feat .ftile .fart,.acc.feat.flip .ftile .fart,.acc.icard .ftile .fart,.acc.icard[open] .ftile .fart{z-index:1;width:46px;height:46px;padding:10px;left:14px;top:14px;right:auto;bottom:auto;opacity:1;color:#111;background:rgba(255,255,255,.8);border-radius:50%;box-shadow:0 6px 16px -8px rgba(0,0,0,.25);stroke-width:1.5;transform:none}
 .acc.feat:hover .fart,.acc.icard:hover .fart,.acc.feat.flip:hover .fart{transform:rotate(-8deg)}
+/* 3D: tiles tilt toward the pointer, a light glare follows it, the mockup floats above the tile */
+[data-tilt]{transform:perspective(900px) rotateX(calc(var(--ty,0) * -7deg)) rotateY(calc(var(--tx,0) * 9deg))!important;transition:transform .5s cubic-bezier(.2,.7,.1,1),box-shadow .5s;will-change:transform}
+[data-tilt].tilting{transition:transform .12s linear,box-shadow .5s}
+[data-tilt] .obj{translate:calc(var(--tx,0) * 12px) calc(var(--ty,0) * 10px);transition:translate .5s cubic-bezier(.2,.7,.1,1);box-shadow:0 30px 50px -24px rgba(0,0,0,.35),0 8px 16px -10px rgba(0,0,0,.2)}
+[data-tilt].tilting .obj{transition:translate .12s linear}
+[data-tilt]::after{background:radial-gradient(60% 50% at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.6),transparent 70%)!important}
+.ftile[data-tilt],.shot .seam{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 24px 40px -28px rgba(0,0,0,.35)}
+[data-tilt].tilting{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 40px 60px -30px rgba(0,0,0,.45)}
+/* Who we help tiles: shaded, rounded, labelled inside */
+.shot .seam{position:relative;isolation:isolate;overflow:hidden;background:var(--tint)!important;border-radius:18px;padding:28px}
+.shot .seam::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.shot .slab{position:absolute;left:16px;bottom:14px;font:800 clamp(1.1rem,1.7vw,1.6rem)/1 var(--display);letter-spacing:-.03em;color:#111}
+.shot.s3 .slab,.shot.s3 .fart{color:#111}
+.shot > .meta{display:none}
+@media (max-width:760px){.shot .seam{padding:14px 10px 40px;border-radius:14px}.shot .slab{left:12px;bottom:10px;font-size:1rem}.shot .fart{width:36px!important;height:36px!important;padding:8px!important;left:10px!important;top:10px!important}}
+.shot .fart{position:absolute;z-index:1;width:46px;height:46px;padding:10px;left:14px;top:14px;color:#111;background:rgba(255,255,255,.8);border-radius:50%;box-shadow:0 6px 16px -8px rgba(0,0,0,.25);stroke-width:1.5}
+.shot .seam{padding:68px 18px 58px}
+.shot .seam .obj{max-width:100%}
