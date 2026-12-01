@@ -873,3 +873,27 @@ html.lenis,html.lenis body{height:auto}
 .acc.icard[open] .ftile .fart{width:48%;bottom:-30%}
 .c3d .stage{-webkit-user-select:none;user-select:none}.c3d .ring .card{-webkit-user-drag:none}
 .acc.icard .ftile .fart{width:62%;right:-6%;bottom:-14%}
+/* About, lighter (Sairam: too dense) */
+.beliefs4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.belief4{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px;transition:transform .5s cubic-bezier(.2,.7,.1,1),border-color .3s}
+.belief4:hover{transform:translateY(-4px);border-color:var(--ink)}
+.belief4 .pnum{font-size:1.6rem;margin-bottom:18px}
+.belief4 b{font:800 clamp(1.3rem,1.9vw,1.7rem)/1.05 var(--display);letter-spacing:-.03em}
+.belief4 p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+@media (max-width:900px){.beliefs4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.beliefs4{grid-template-columns:1fr}}
+.pstep{display:block;padding:0}
+.pstep > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:clamp(56px,8vw,110px) minmax(0,1fr) minmax(0,.7fr) 40px;gap:8px 24px;align-items:center;padding:clamp(18px,2.4vw,28px) 0}
+.pstep > summary::-webkit-details-marker{display:none}
+.pstep > summary:hover h3{color:var(--accent)}
+.pgot{font-weight:600;display:flex;flex-direction:column;gap:4px}.pgot .meta{font-weight:400}
+.pstep .pcols{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 28px calc(clamp(56px,8vw,110px) + 24px);max-width:760px}
+.pstep .splus{justify-self:end}
+@media (max-width:760px){.pstep > summary{grid-template-columns:44px minmax(0,1fr) 32px}.pgot{grid-column:2}.pstep .splus{grid-row:1;grid-column:3}.pstep .pcols{margin-left:0;grid-template-columns:1fr}}
+.wontl{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.wontl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.wontl b{font:800 clamp(1.3rem,2.2vw,1.9rem)/1.1 var(--display);letter-spacing:-.03em;display:flex;gap:14px;align-items:baseline}
+.wontl b::before{content:"\2715";color:var(--accent);font-size:.7em;flex:none}
+.wontl span{color:var(--muted)}
+@media (max-width:700px){.wontl li{grid-template-columns:1fr}}
+.pstep[open] .splus{rotate:45deg;background:var(--accent);border-color:var(--accent);color:#111}
