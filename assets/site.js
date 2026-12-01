@@ -374,10 +374,5 @@ document.querySelectorAll('.who .strew > .shot').forEach(c => {
   c.style.setProperty('--frx', r(10, 32).toFixed(0) + 'deg'); c.style.setProperty('--fry', (side * r(6, 22)).toFixed(0) + 'deg');
   c.style.setProperty('--fd', r(0, .45).toFixed(2) + 's');
 });
-// background floor grid drifts slowly as the page scrolls
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  // its own layer: setting a variable on <body> every frame restyled the whole page and made scrolling stutter
-  const floor = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'bgfloor' }));
-  floor.setAttribute('aria-hidden', 'true');
-  let q = false; addEventListener('scroll', () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; floor.style.setProperty('--floory', (scrollY * .5 % 90).toFixed(1) + 'px'); }); }, { passive: true });
-}
+// background floor grid: still on purpose. Moving it every scroll frame repainted a huge 3D layer and made scrolling stutter
+{ const floor = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'bgfloor' })); floor.setAttribute('aria-hidden', 'true'); }
