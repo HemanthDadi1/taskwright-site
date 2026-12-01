@@ -337,8 +337,8 @@ page("index.html", f"{NAME} — AI that does the work", "AI agents, MCP, call ag
 <span class="meta hint">Drag to turn it</span><div class="track" aria-hidden="true"><i id="bar"></i></div></div>
 </div>
 <div class="hx-foot wrap"><p class="hx-scroll">Scroll<br>to explore</p><p class="hx-tag">AI that does the work,<br>for small and mid-sized businesses</p>
-<a class="hx-btn" href="contact.html"><i aria-hidden="true">↗</i><span>Book a consultation</span></a><a class="hx-btn" href="services.html"><i aria-hidden="true">→</i><span>See services</span></a></div>
-<div class="hx-top wrap"><p class="hx-name" aria-label="{NAME}"><span id="hxname">{NAME}</span></p></div></section>
+<a class="hx-btn" href="contact.html"><i aria-hidden="true">↗</i><span>Book a consultation</span></a><a class="hx-btn" href="services.html"><i aria-hidden="true">→</i><span>See services</span></a></div></section>
+<section class="hx-top wrap" aria-label="{NAME}"><p class="hx-name"><span id="hxname">{NAME}</span></p></section>
 <section class="pin" data-tone="dark" id="pin"><div class="pin-in"><div class="wrap">
 <h1 class="big" aria-label="AI that does the work"><span class="ln"><span>AI that</span></span><span class="ln it"><span>does</span></span><span class="ln"><span>the <em>work.</em></span></span></h1>
 <div class="hero-foot"><p>AI agents and the software around them, connected to the tools you already use.</p><a class="cta" href="contact.html">Book a consultation <span aria-hidden="true">→</span></a></div>
