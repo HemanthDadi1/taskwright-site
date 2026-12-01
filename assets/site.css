@@ -1010,3 +1010,8 @@ body{transition:background-color .45s ease,color .45s ease}
 @media (prefers-color-scheme:dark){:root{--gridc:rgba(255,255,255,.09)}}
 .bgfloor,.bgfloor::before{will-change:transform;backface-visibility:hidden}
 .bgfloor::before{left:-60%;right:-60%;height:200%}
+/* ribbon in colour: each business type takes a shade from the card palette, deepened so it reads on light and dark */
+.marq span{-webkit-text-stroke:0!important;color:var(--mc)!important}
+.marq span:nth-child(6n+1){--mc:#c29a6b}.marq span:nth-child(6n+2){--mc:#ff5f1f}.marq span:nth-child(6n+3){--mc:#6f8fb4}
+.marq span:nth-child(6n+4){--mc:#7c9e6d}.marq span:nth-child(6n+5){--mc:#d98468}.marq span:nth-child(6n){--mc:#8e82b8}
+.marq span::after{content:"";display:inline-block;width:.22em;height:.22em;border-radius:50%;background:currentColor;opacity:.35;margin-left:.9em;vertical-align:middle}
