@@ -379,5 +379,5 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   // its own layer: setting a variable on <body> every frame restyled the whole page and made scrolling stutter
   const floor = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'bgfloor' }));
   floor.setAttribute('aria-hidden', 'true');
-  let q = false; addEventListener('scroll', () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; floor.style.backgroundPosition = '0 ' + (scrollY * .35 % 72).toFixed(1) + 'px'; }); }, { passive: true });
+  let q = false; addEventListener('scroll', () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; floor.style.setProperty('--floory', (scrollY * .5 % 90).toFixed(1) + 'px'); }); }, { passive: true });
 }
