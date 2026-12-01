@@ -93,10 +93,7 @@ if (ring) {
     });
     const end = () => { down = false; if (!dragging) return; dragging = false; stage.classList.remove('drag'); idleUntil = performance.now() + 3000; setTimeout(() => moved = false, 0); };
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => stage.addEventListener(ev, end));
-    stage.addEventListener('wheel', e => {
-      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
-      if (!dx) return; e.preventDefault(); target = null; vel = 0; rot -= dx * k() * .6; idleUntil = performance.now() + 3000;
-    }, { passive: false });
+    // no sideways-wheel turning: a two-finger sideways swipe belongs to the browser (back / forward)
     stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
     stage.addEventListener('pointerleave', () => hover = false);
     requestAnimationFrame(tick);
@@ -279,6 +276,8 @@ if (!reducedMo && 'IntersectionObserver' in window) {
 
 // ================= smooth scrolling (Lenis, self-hosted in assets/) =================
 if (!reducedMo && window.Lenis) {
+  // sideways trackpad swipes are the browser's back/forward gesture: keep them away from Lenis so it can't swallow them
+  addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopImmediatePropagation(); }, { capture: true, passive: true });
   window.lenis = new Lenis({ lerp: 0.1 });
   const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
@@ -333,3 +332,15 @@ if (!reducedMo) {
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(scrub); } };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); scrub();
 }
+
+// services list: the preview follows the pointer within its row, on the side with room
+document.querySelectorAll('.srow > summary').forEach(sm => {
+  const pv = sm.querySelector('.sprev'); if (!pv) return;
+  let lastX = 0;
+  sm.addEventListener('pointermove', e => {
+    const r = sm.getBoundingClientRect(), x = e.clientX - r.left;
+    sm.style.setProperty('--mx', x + 'px');
+    pv.classList.toggle('flipx', x > r.width - 300);
+    sm.style.setProperty('--rz', Math.max(-6, Math.min(6, (e.clientX - lastX) * .4)) + 'deg'); lastX = e.clientX;
+  });
+});

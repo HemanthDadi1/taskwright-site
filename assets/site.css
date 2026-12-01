@@ -837,3 +837,24 @@ html.lenis,html.lenis body{height:auto}
 @media (max-width:760px){.pstep{grid-template-columns:1fr}.pcols{grid-column:1;grid-template-columns:1fr;gap:14px}}
 /* What changes: held on screen (desktop) while the cards flip one by one */
 @media (min-width:861px){.chg-pin{height:230vh}.chg-stick{position:sticky;top:calc(var(--hdr,68px) + 8px)}}
+#process{scroll-margin-top:90px}
+/* services pop-up v2: follows the pointer inside the row, sits to the right of it and never covers the name */
+@media (hover:hover) and (min-width:861px){
+ .sprev{right:auto;left:var(--mx,70%);top:var(--my,50%);width:230px;translate:28px -50%;transition:opacity .25s,scale .45s cubic-bezier(.2,.7,.1,1),rotate .45s cubic-bezier(.2,.7,.1,1),left .35s cubic-bezier(.2,.7,.1,1),top .35s cubic-bezier(.2,.7,.1,1);border-radius:10px;box-shadow:0 30px 60px -28px rgba(0,0,0,.55)}
+ .sprev.flipx{translate:calc(-100% - 28px) -50%}
+ .acc.srow:not([open]) > summary:hover .sprev{rotate:var(--rz,2deg)}
+}
+/* richer Solutions / Industries cards: a result badge on the picture, the flow in one line, and service chips */
+.ftile{position:relative}
+.tbadge{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);background:#111;color:#f3f3f1;border-radius:999px;padding:7px 12px;font:500 .78rem var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.tsample{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.75);color:#111;border-radius:999px;padding:4px 10px;font:600 .72rem var(--body)}
+.mflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
+.mflow span{font-size:.85rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.mflow span + span::before{content:"";width:14px;height:1px;background:var(--line)}
+.mflow span.hot{color:var(--ink);font-weight:600}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mchips span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.78rem;background:var(--paper)}
+.acc.icard .mchips{margin-top:8px}
+/* pop-up sits above the pointer, so it never covers the row you're reading */
+@media (hover:hover) and (min-width:861px){.sprev,.sprev.flipx{width:210px;translate:-50% calc(-100% - 22px)}}
+@media (hover:hover) and (min-width:861px){.sprev,.sprev.flipx{top:8px;width:250px}.sprev .obj{max-width:220px}}

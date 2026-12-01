@@ -301,7 +301,7 @@ def head(title, desc):
 <link rel="stylesheet" href="assets/site.css"></head><body>'''
 def header(cur):
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{t}</a>' for t,h in NAV)
-    menu = "".join(f'<a href="{h}">{t}</a>' for t,h in NAV+[("How we work","process.html"),("FAQ","faq.html"),("Technical overview","technical.html"),("Contact","contact.html")])
+    menu = "".join(f'<a href="{h}">{t}</a>' for t,h in NAV+[("How we work","about.html#process"),("FAQ","faq.html"),("Technical overview","technical.html"),("Contact","contact.html")])
     return f'''<header class="top"><div class="wrap">
 <a class="logo" href="index.html"><i aria-hidden="true"></i>{NAME.upper()}</a>
 <div class="links">{links}<a class="cta" href="contact.html">Book a consultation <span aria-hidden="true">→</span></a>
@@ -314,7 +314,7 @@ def footer():
     return f'''</main><footer><div class="wrap">
 <div class="brand"><a class="logo" href="index.html"><i aria-hidden="true"></i>{NAME.upper()}</a><p class="meta" style="margin-top:10px">Based in the United States. © 2026. Taskwright is a working name.</p></div>
 <nav aria-label="Services"><span class="meta">Services</span><a href="services.html">All services</a>{svc}</nav>
-<nav aria-label="Company"><span class="meta">Company</span><a href="solutions.html">Sample solutions</a><a href="industries.html">Industries</a><a href="process.html">How we work</a><a href="about.html">About</a></nav>
+<nav aria-label="Company"><span class="meta">Company</span><a href="solutions.html">Sample solutions</a><a href="industries.html">Industries</a><a href="about.html#process">How we work</a><a href="about.html">About</a></nav>
 <nav aria-label="Help"><span class="meta">Help</span><a href="faq.html">FAQ</a><a href="technical.html">Technical overview</a><a href="contact.html">Contact</a></nav>
 </div></footer><script src="assets/lenis.min.js"></script><script src="assets/site.js"></script></body></html>'''
 def page(fn, title, desc, cur, body):
@@ -424,7 +424,7 @@ page("index.html", f"{NAME} — AI that does the work", "AI agents, MCP, call ag
 </section></div>
 
 <div class="wrap"><section class="sec">
-<div class="sec-top"><h2 class="h-lg cond" data-speed=".06">How we <i>work</i></h2><p class="aside">Short cycles, a demo every week or two, and updates in plain English. <a href="process.html">The full process</a></p></div>
+<div class="sec-top"><h2 class="h-lg cond" data-speed=".06">How we <i>work</i></h2><p class="aside">Short cycles, a demo every week or two, and updates in plain English. <a href="about.html#process">The full process</a></p></div>
 <div class="stepper" id="stepper">
  <div class="st-tabs" role="tablist" aria-label="Steps">{"".join(f'<button type="button" role="tab" id="tab{i}" aria-controls="pan{i}" aria-selected="{"true" if i==0 else "false"}" tabindex="{0 if i==0 else -1}"><span class="meta">0{i+1}</span>{t}</button>' for i,(t,_) in enumerate(STEPS))}<i class="st-bar" aria-hidden="true"></i></div>
  {"".join(f'<div class="st-pan" role="tabpanel" id="pan{i}" aria-labelledby="tab{i}"{"" if i==0 else " hidden"}><p class="lede">{d}</p><p class="gets">You get {g[0].lower()+g[1:]}.</p></div>' for i,((t,d),g) in enumerate(zip(STEPS,STEP_GETS)))}
@@ -485,11 +485,11 @@ def acc(id_, group, num, title, sub, body, img=None):
     return f'''<details class="acc" id="{id_}" name="{group}"><summary><span class="meta">{num}</span><span class="acc-t"><b class="cond">{title}</b><span>{escape(sub)}</span></span><span class="acc-x" aria-hidden="true"></span></summary>
 <div class="acc-body">{body}{pic}</div></details>'''
 TINTS = ["#d9d6cf","#c6ccd0","#e8e4dc","#ff5f1f","#bfc3b9","#d4cfc6","#cfd3cc"]
-def feat(id_, group, i, title, sub, obj, body):
+def feat(id_, group, i, title, sub, obj, body, extra=""):
     # one zigzag row: a tinted "product shot" with a small screen on it, the title beside it; opens in place
     return f'''<details class="acc feat{" flip" if i % 2 else ""}" id="{id_}" name="{group}"><summary>
 <span class="ftile" data-speed="{.08 if i % 2 else -.08}" style="--tint:{TINTS[i % len(TINTS)]}">{obj}</span>
-<span class="ftext"><span class="fnum">{i+1:02d}</span><b class="ftitle">{title}</b><span class="fsub">{escape(sub)}</span><span class="fopen"><span class="o">See how it works</span><span class="c">Close</span></span></span></summary>
+<span class="ftext"><span class="fnum">{i+1:02d}</span><b class="ftitle">{title}</b><span class="fsub">{escape(sub)}</span>{extra}<span class="fopen"><span class="o">See how it works</span><span class="c">Close</span></span></span></summary>
 <div class="acc-body">{body}</div></details>'''
 SOL_OBJ = {
  "never-miss-a-lead": '<div class="obj"><span class="meta">Missed call · 9:42 pm</span><b>Called back, booked</b><span class="meta">Thu 10:30, added to CRM</span></div>',
@@ -580,7 +580,10 @@ for i, o in enumerate(SOLUTIONS):
     d = SOL_DETAIL[o["slug"]]
     steps_html = "".join(f'<li><b>{escape(t)}</b><span>{escape(x)}</span></li>' for t, x in d["steps"])
     inc_html = "".join(f'<a href="{sl}.html"><b>{SVC[sl]["name"]}</b><span>{escape(x)}</span><i aria-hidden="true">→</i></a>' for sl, x in d["inc"])
-    sols += feat(o["slug"], "sol", i, o["name"], o["problem"], SOL_OBJ[o["slug"]], f'''
+    flow_html = '<span class="mflow">' + "".join(f'<span{" class=hot" if j == o["hot"] else ""}>{escape(x)}</span>' for j, x in enumerate(o["flow"])) + '</span>'
+    chips = '<span class="mchips">' + "".join(f'<span>{SVC[sl]["name"]}</span>' for sl, _ in d["inc"]) + '</span>'
+    tile = SOL_OBJ[o["slug"]] + f'<span class="tbadge">✓ {escape(o["flow"][-1])}</span><span class="tsample">Sample</span>'
+    sols += feat(o["slug"], "sol", i, o["name"], o["problem"], tile, extra=flow_html + chips, body=f'''
 <div class="acc-col"><span class="meta">What's going wrong</span><p class="acc-p">{escape(d["why"])}</p>
 <span class="meta">How it works</span><ol class="acc-steps">{steps_html}</ol></div>
 <div class="acc-col"><div class="vis acc-vis">{sol_vis(o)}</div>
@@ -605,7 +608,7 @@ IND_DETAIL = {
 inds = ""
 for k, (slug, a, b, c, tasks, svcs) in enumerate(INDUSTRIES):
     svc_html = "".join(f'<a href="{x}.html"><b>{SVC[x]["name"]}</b><span>{escape(SVC[x]["line"])}</span><i aria-hidden="true">→</i></a>' for x in svcs)
-    inds += f'''<details class="acc icard" id="{slug}" name="ind"><summary><span class="ftile" style="--tint:{TINTS[k % len(TINTS)]}">{IND_OBJ[slug]}</span><span class="itext"><b class="ititle">{b}</b><span class="fsub">{escape(c)}</span></span><span class="splus" aria-hidden="true"></span></summary>
+    inds += f'''<details class="acc icard" id="{slug}" name="ind"><summary><span class="ftile" style="--tint:{TINTS[k % len(TINTS)]}">{IND_OBJ[slug]}<span class="tbadge">✓ {escape(tasks[0])}</span></span><span class="itext"><b class="ititle">{b}</b><span class="fsub">{escape(c)}</span><span class="mchips">{"".join(f'<span>{SVC[x]["short"]}</span>' for x in svcs)}</span></span><span class="splus" aria-hidden="true"></span></summary>
 <div class="acc-body">''' + f'''
 <div class="acc-col"><span class="meta">The day-to-day</span><p class="acc-p">{escape(IND_DETAIL[slug])}</p>
 <span class="meta">What we could handle</span><ul class="acc-list">{"".join(f"<li>{escape(t)}</li>" for t in tasks)}</ul></div>
@@ -618,10 +621,7 @@ page("industries.html", f"Industries · {NAME}", "Businesses we can help.", "ind
 <div class="wrap"><section class="igrid">{inds}</section></div>''')
 
 steps = "".join(f'<div class="stp"><h3>{t}</h3><p>{d}</p></div>' for t,d in STEPS)
-page("process.html", f"How we work · {NAME}", "Discover, design, build, launch, support.", "process.html", f'''
-<div class="wrap"><section class="phead solo"><div class="txt"><h1 class="h-xl cond">How we work</h1>
-<p class="lede">Short cycles, regular demos and plain-English updates.</p></div></section>
-<section class="sec" style="padding-top:40px">{process_html()}</section></div>''')
+
 
 BELIEFS = [("Problem first.","We start with what eats your week, then choose the technology. Sometimes the answer is smaller than you expect."),
  ("You stay in charge.","Our agents ask before anything important goes out: a quote, a refund, an email to a customer."),
@@ -633,7 +633,7 @@ page("about.html", f"About · {NAME}", "Who we are.", "about.html", f'''
 <p class="meta">Based in the United States, working with businesses across the US.</p></div></section>
 <div class="wrap"><section class="sec"><div class="sec-top"><h2 class="h-lg cond">How we <i>think</i></h2></div>
 <div class="beliefs">{"".join(f'<div class="belief"><b>{t}</b><p>{d}</p></div>' for t,d in BELIEFS)}</div></section>
-<section class="sec"><div class="sec-top"><h2 class="h-lg cond">How a project <i>runs</i></h2><p class="aside">Five steps, short cycles and plain-English updates. Nothing is built until you have agreed the scope.</p></div>
+<section class="sec" id="process"><div class="sec-top"><h2 class="h-lg cond">How a project <i>runs</i></h2><p class="aside">Five steps, short cycles and plain-English updates. Nothing is built until you have agreed the scope.</p></div>
 {process_html()}</section>
 <section class="sec"><div class="sec-top"><h2 class="h-lg cond">What we <i>won't</i> do</h2></div>
 <div class="beliefs">{"".join(f'<div class="belief"><b>{t}</b><p>{d}</p></div>' for t,d in WONT)}</div></section>
