@@ -971,3 +971,31 @@ html.lenis,html.lenis body{height:auto}
 @keyframes marq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.marq-in{animation:none}}
 .who .strew{padding-bottom:0}.who .marq{margin-top:clamp(36px,5vw,72px)}
+/* Who we help v4: previews keep one proportion to their card (sized from the card's own box) */
+.who .shot .seam{container-type:size;padding:0;display:grid;place-items:center}
+.who .shot .seam .obj{--u:min(64cqw,92cqh - 40px);width:var(--u)!important;max-width:none!important;font-size:calc(var(--u) * .058)!important;padding:1em 1.2em;border-radius:.9em;gap:.55em;margin-top:6cqh}
+.who .shot .seam .obj b{font-size:1.3em}
+.who .shot .seam .obj .bubble{font-size:1em;max-width:88%;padding:.7em .95em}
+.who .shot .seam .obj .pill{padding:.35em .9em}
+.who .shot .seam .obj .kv{padding-bottom:.45em}
+.who .shot .seam .obj.chat{padding:0;gap:.6em}
+.who .shot .fart{width:clamp(38px,9cqmin,56px)!important;height:clamp(38px,9cqmin,56px)!important;padding:clamp(8px,2cqmin,12px)!important}
+.who .shot .slab{font-size:clamp(1.05rem,7cqmin,2.2rem);left:clamp(14px,4cqmin,24px);bottom:clamp(12px,4cqmin,22px)}
+/* random entrance: each card gets its own direction, turn and delay from site.js */
+.rv[data-rv="flip3d"]:not(.on){transform:perspective(1100px) translate(var(--fx,0px),var(--fy,90px)) rotateX(var(--frx,24deg)) rotateY(var(--fry,0deg)) scale(.9)}
+.who .strew > .shot{transition-delay:var(--fd,0s)!important}
+/* tighter rhythm between sections */
+.sec{padding-block:clamp(48px,7vw,96px) 0}
+.who .sec-top{margin-bottom:0}.who .strew{margin-top:clamp(28px,4vw,48px)}.who .marq{margin-top:clamp(28px,4vw,48px)}
+/* subtle 3D background: a perspective floor grid that recedes toward the horizon and drifts with scroll */
+body{position:relative}
+body::before{content:"";position:fixed;inset:auto -50% -10% -50%;height:70vh;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(var(--gridc) 1px,transparent 1px),linear-gradient(90deg,var(--gridc) 1px,transparent 1px);background-size:72px 72px;background-position:0 var(--sy,0px);
+ transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;
+ -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 45%,transparent 90%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 45%,transparent 90%)}
+:root{--gridc:rgba(17,17,17,.07)}
+@media (prefers-color-scheme:dark){:root{--gridc:rgba(255,255,255,.06)}}
+.who .shot .seam .obj b{font-size:1.05em}.who .shot .seam .obj > b{font-size:1.3em}
+.who .shot .seam .obj .bubble{font-size:1.18em}
+.who .shot .seam .obj .kv{gap:.6em;align-items:baseline}.who .shot .seam .obj .kv{flex-wrap:wrap}.who .shot .seam .obj .kv b{margin-left:auto}
+@media (max-width:760px){.who .shot .seam .obj{--u:min(80cqw,92cqh - 40px)}}

@@ -365,3 +365,15 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
     el.addEventListener('pointerleave', () => { el.classList.remove('tilting'); ['--tx', '--ty', '--gx', '--gy'].forEach(v => el.style.removeProperty(v)); });
   });
 }
+
+// Who we help: every card arrives from its own random side, turn and moment
+document.querySelectorAll('.who .strew > .shot').forEach(c => {
+  const r = (a, b) => a + Math.random() * (b - a), side = Math.random() < .5 ? -1 : 1;
+  c.style.setProperty('--fx', (side * r(20, 90)).toFixed(0) + 'px'); c.style.setProperty('--fy', r(50, 130).toFixed(0) + 'px');
+  c.style.setProperty('--frx', r(10, 32).toFixed(0) + 'deg'); c.style.setProperty('--fry', (side * r(6, 22)).toFixed(0) + 'deg');
+  c.style.setProperty('--fd', r(0, .45).toFixed(2) + 's');
+});
+// background floor grid drifts slowly as the page scrolls
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let q = false; addEventListener('scroll', () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; document.body.style.setProperty('--sy', (scrollY * .35).toFixed(0) + 'px'); }); }, { passive: true });
+}
