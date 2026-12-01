@@ -1,6 +1,7 @@
 """Builds the static Taskwright site. Run: python3 build.py  (writes the .html pages next to this file)."""
 from pathlib import Path
 from html import escape
+import re
 
 OUT = Path(__file__).parent
 NAME = "Taskwright"
@@ -265,10 +266,10 @@ STEP_DETAIL = [
   ["Tell us when something changes in your business","Decide what to hand off next"]),
 ]
 def process_html():
-    rows = "".join(f'''<div class="pstep"><span class="pnum">0{i+1}</span><div class="phead2"><h3>{t}</h3><p>{escape(d)}</p></div>
+    # each step is one line until opened; the who-does-what detail sits inside
+    rows = "".join(f'''<details class="pstep"><summary><span class="pnum">0{i+1}</span><span class="phead2"><h3>{t}</h3><p>{escape(d)}</p></span><span class="pgot"><span class="meta">You get</span>{escape(g[0].upper()+g[1:])}</span><span class="splus" aria-hidden="true"></span></summary>
 <div class="pcols"><div><span class="meta">What we do</span><ul class="plain">{"".join(f"<li>{escape(x)}</li>" for x in we)}</ul></div>
-<div><span class="meta">What you do</span><ul class="plain">{"".join(f"<li>{escape(x)}</li>" for x in you)}</ul></div>
-<div><span class="meta">You get</span><p class="pget">{escape(g[0].upper()+g[1:])}.</p></div></div></div>''' for i,((t,d),g,(we,you)) in enumerate(zip(STEPS,STEP_GETS,STEP_DETAIL)))
+<div><span class="meta">What you do</span><ul class="plain">{"".join(f"<li>{escape(x)}</li>" for x in you)}</ul></div></div></details>''' for i,((t,d),g,(we,you)) in enumerate(zip(STEPS,STEP_GETS,STEP_DETAIL)))
     return f'<div class="process">{rows}</div>'
 FAQ = [("Getting started",[
   ("Do I need to be technical to work with you?","No. We explain everything in plain English, handle the setup, and train your team."),
@@ -290,6 +291,27 @@ TECH = [("Architecture","Agents run as services that call your tools through API
  ("Tools","See the tools we work with, below.")]
 
 # ---------- page shell ----------
+# big line drawings behind the solution and industry mockups (Tabler Icons, MIT, vendored in assets/art)
+ART_FOR = {"retail":"building-store","restaurants":"tools-kitchen-2","clinics":"stethoscope","real-estate":"home","services":"tool","startups":"rocket",
+  "never-miss-a-lead":"phone-call","smart-retail":"package","connected-business":"topology-star-3","front-desk":"calendar-event","paperwork":"file-invoice","online-ordering":"shopping-bag","support-desk":"headset"}
+def icon(name, cls="fart"):
+    svg = (Path(__file__).parent / "assets/art" / (name + ".svg")).read_text()
+    inner = re.search(r">(.*)</svg>", svg, re.S).group(1)
+    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{inner.strip()}</svg>'
+def art(slug):
+    svg = (Path(__file__).parent / "assets/art" / (ART_FOR[slug] + ".svg")).read_text()
+    inner = re.search(r">(.*)</svg>", svg, re.S).group(1)
+    return f'<svg class="fart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{inner.strip()}</svg>'
+
+# soft two-tone shades: sand, mist blue, sage, orange (brand), blush, stone, lilac grey
+TINTS = ["linear-gradient(150deg,#f3ece1,#e4d6c2)","linear-gradient(150deg,#eaeff4,#d3dde7)","linear-gradient(150deg,#ebf0e6,#d3dfcc)",
+ "linear-gradient(150deg,#ff8a50,#ff5f1f)","linear-gradient(150deg,#f8ebe5,#efd3c6)","linear-gradient(150deg,#f1f0ec,#dfddd5)","linear-gradient(150deg,#eeebf3,#dad5e5)"]
+# businesses that fit the same patterns; shown as a moving strip under Who we help (types, not clients)
+MARQ = ["Dental offices","Salons and spas","Gyms and studios","Law firms","Accounting firms","Agencies","Contractors","Online shops","Hotels","Auto repair","Property managers","Distributors"]
+BOOK = "https://calendar.app.google/SvhadUQPa7rXF4X48"
+EMAIL = "saiatluri11@gmail.com"
+PHONE, PHONE_TEL = "+1 832-821-8934", "+18328218934"
+BOOK_ATTR = f'href="{BOOK}" target="_blank" rel="noopener"'
 NAV = [("Services","services.html"),("Solutions","solutions.html"),("Industries","industries.html"),("About","about.html")]
 def head(title, desc):
     return f'''<!doctype html>
@@ -304,15 +326,15 @@ def header(cur):
     menu = "".join(f'<a href="{h}">{t}</a>' for t,h in NAV+[("How we work","about.html#process"),("FAQ","faq.html"),("Technical overview","technical.html"),("Contact","contact.html")])
     return f'''<header class="top"><div class="wrap">
 <a class="logo" href="index.html"><i aria-hidden="true"></i>{NAME.upper()}</a>
-<div class="links">{links}<a class="cta" href="contact.html">Book a consultation <span aria-hidden="true">→</span></a>
+<div class="links">{links}<a class="cta" {BOOK_ATTR}>Book a consultation <span aria-hidden="true">→</span></a>
 <details class="menu"><summary>Menu</summary><nav aria-label="Menu">{menu}</nav></details></div></div></header><main>'''
 def band(title='Hand off the <em>first task.</em>', text="Tell us what eats your week. We'll suggest where to start."):
     return f'''<div class="wrap"><section class="band"><canvas class="art band-art" data-seed="21" data-dark aria-hidden="true"></canvas><h2 class="h-xl cond">{title}</h2>
-<div class="row"><p>{text}</p><a class="cta" href="contact.html">Book a consultation <span aria-hidden="true">→</span></a></div></section></div>'''
+<div class="row"><p>{text}</p><a class="cta" {BOOK_ATTR}>Book a consultation <span aria-hidden="true">→</span></a></div></section></div>'''
 def footer():
     svc = "".join(f'<a href="{s["slug"]}.html">{s["name"]}</a>' for s in SERVICES)
     return f'''</main><footer><div class="wrap">
-<div class="brand"><a class="logo" href="index.html"><i aria-hidden="true"></i>{NAME.upper()}</a><p class="meta" style="margin-top:10px">Based in the United States. © 2026. Taskwright is a working name.</p></div>
+<div class="brand"><a class="logo" href="index.html"><i aria-hidden="true"></i>{NAME.upper()}</a><p class="meta" style="margin-top:10px"><a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a><br>Based in the United States. © 2026. Taskwright is a working name.</p></div>
 <nav aria-label="Services"><span class="meta">Services</span><a href="services.html">All services</a>{svc}</nav>
 <nav aria-label="Company"><span class="meta">Company</span><a href="solutions.html">Sample solutions</a><a href="industries.html">Industries</a><a href="about.html#process">How we work</a><a href="about.html">About</a></nav>
 <nav aria-label="Help"><span class="meta">Help</span><a href="faq.html">FAQ</a><a href="technical.html">Technical overview</a><a href="contact.html">Contact</a></nav>
@@ -355,11 +377,11 @@ page("index.html", f"{NAME} — AI that does the work", "AI agents, MCP, call ag
 <span class="meta hint">Drag to turn it</span><div class="track" aria-hidden="true"><i id="bar"></i></div></div>
 </div>
 <div class="hx-foot wrap"><p class="hx-scroll">Scroll<br>to explore</p><p class="hx-tag">AI that does the work,<br>for small and mid-sized businesses</p>
-<a class="hx-btn" href="contact.html"><i aria-hidden="true">↗</i><span>Book a consultation</span></a><a class="hx-btn" href="services.html"><i aria-hidden="true">→</i><span>See services</span></a></div></section>
+<a class="hx-btn" href="services.html"><i aria-hidden="true">→</i><span>See services</span></a></div></section>
 <section class="hx-top wrap" aria-label="{NAME}"><p class="hx-name"><span id="hxname">{NAME}</span></p></section>
 <section class="pin" data-tone="dark" id="pin"><div class="pin-in"><div class="wrap">
 <h1 class="big" aria-label="AI that does the work"><span class="ln"><span>AI that</span></span><span class="ln it"><span>does</span></span><span class="ln"><span>the <em>work.</em></span></span></h1>
-<div class="hero-foot"><p>AI agents and the software around them, connected to the tools you already use.</p><a class="cta" href="contact.html">Book a consultation <span aria-hidden="true">→</span></a></div>
+<div class="hero-foot"><p>AI agents and the software around them, connected to the tools you already use.</p></div>
 <div class="feed" id="feed" aria-label="Example agent activity" aria-live="off">
  <div class="toast"><i class="dot ok"></i><span>Booked Thu 10:30 for a new lead</span></div>
  <div class="toast"><i class="dot ok"></i><span>CRM updated with call summary</span></div>
@@ -410,8 +432,9 @@ page("index.html", f"{NAME} — AI that does the work", "AI agents, MCP, call ag
 
 <section class="who" data-tone="dark" aria-labelledby="who-h"><div class="wrap">
 <div class="sec-top"><h2 class="h-lg cond" id="who-h" data-speed=".06">Who we <i>help</i></h2><p class="aside">Small and mid-sized businesses where the day goes to calls, data entry and juggling tools. <a href="industries.html">See every industry</a></p></div>
-<div class="strew">{"".join(f'<a class="shot s{i}" href="industries.html#{k}" data-speed="{sp}"><div class="seam">{IND_OBJ[k]}</div><span class="meta">{n}</span></a>' for i,((k,_,n,*_),sp) in enumerate(zip(INDUSTRIES,[-.22,.16,-.32,.2,-.14,.28])))}
-<p class="giant" aria-hidden="true" data-speed=".14">Industries</p></div>
+<div class="strew">{"".join(f'<a class="shot s{i}" href="sample-{k}.html"><div class="seam" data-tilt style="--tint:{TINTS[i % len(TINTS)]}">{art(k)}{IND_OBJ[k]}<span class="slab">{n}</span></div></a>' for i,((k,_,n,*_),sp) in enumerate(zip(INDUSTRIES,[-.22,.16,-.32,.2,-.14,.28])))}
+</div>
+<div class="marq" aria-label="Also a good fit for"><div class="marq-in">{"".join(f'<span>{x}</span>' for x in MARQ*2)}</div></div>
 </div></section>
 
 <div class="wrap"><section class="sec">
@@ -447,7 +470,7 @@ for s in SERVICES:
 <div class="wrap"><section class="phead">
 <p class="crumbs meta"><a href="services.html">Services</a> / {s["name"]}</p>
 <div class="txt"><h1 class="h-xl cond">{s["name"]}</h1><p class="lede">{escape(s["line"])}</p>
-<div class="actions"><a class="cta" href="contact.html">Book a consultation <span aria-hidden="true">→</span></a><a class="cta ghost" href="#tech">Technical details</a></div></div>
+<div class="actions"><a class="cta" {BOOK_ATTR}>Book a consultation <span aria-hidden="true">→</span></a><a class="cta ghost" href="#tech">Technical details</a></div></div>
 <div class="card hero-card"><canvas class="art" data-seed="{SERVICES.index(s)*5+2}" aria-hidden="true"></canvas><div class="vis">{VIS[s["key"]]}</div></div>
 </section>
 <div style="padding-top:20px">{chips(s["slug"])}</div></div>
@@ -484,11 +507,11 @@ def acc(id_, group, num, title, sub, body, img=None):
     pic = f'<canvas class="art acc-img" data-seed="{len(id_)*3}" aria-hidden="true"></canvas>' if img else ""
     return f'''<details class="acc" id="{id_}" name="{group}"><summary><span class="meta">{num}</span><span class="acc-t"><b class="cond">{title}</b><span>{escape(sub)}</span></span><span class="acc-x" aria-hidden="true"></span></summary>
 <div class="acc-body">{body}{pic}</div></details>'''
-TINTS = ["#d9d6cf","#c6ccd0","#e8e4dc","#ff5f1f","#bfc3b9","#d4cfc6","#cfd3cc"]
+
 def feat(id_, group, i, title, sub, obj, body, extra=""):
     # one zigzag row: a tinted "product shot" with a small screen on it, the title beside it; opens in place
     return f'''<details class="acc feat{" flip" if i % 2 else ""}" id="{id_}" name="{group}"><summary>
-<span class="ftile" data-speed="{.08 if i % 2 else -.08}" style="--tint:{TINTS[i % len(TINTS)]}">{obj}</span>
+<span class="ftile" data-tilt data-speed="{.08 if i % 2 else -.08}" style="--tint:{TINTS[i % len(TINTS)]}">{obj}</span>
 <span class="ftext"><span class="fnum">{i+1:02d}</span><b class="ftitle">{title}</b><span class="fsub">{escape(sub)}</span>{extra}<span class="fopen"><span class="o">See how it works</span><span class="c">Close</span></span></span></summary>
 <div class="acc-body">{body}</div></details>'''
 SOL_OBJ = {
@@ -573,7 +596,7 @@ page("services.html", f"Services · {NAME}", "Agents, MCP, call agents, chatbots
 <div class="slist">{svcs}</div></div></section>
 <div class="wrap">
 <section class="sec snext"><h2 class="h-lg cond">Not sure which <i>one?</i></h2><p class="lede">Most businesses need two or three working together.</p>
-<div class="actions"><a class="cta" href="contact.html">Book a consultation <span aria-hidden="true">→</span></a><a class="cta ghost" href="solutions.html">See sample solutions</a></div></section></div>''')
+<div class="actions"><a class="cta" {BOOK_ATTR}>Book a consultation <span aria-hidden="true">→</span></a><a class="cta ghost" href="solutions.html">See sample solutions</a></div></section></div>''')
 
 sols = ""
 for i, o in enumerate(SOLUTIONS):
@@ -582,7 +605,7 @@ for i, o in enumerate(SOLUTIONS):
     inc_html = "".join(f'<a href="{sl}.html"><b>{SVC[sl]["name"]}</b><span>{escape(x)}</span><i aria-hidden="true">→</i></a>' for sl, x in d["inc"])
     flow_html = '<span class="mflow">' + "".join(f'<span{" class=hot" if j == o["hot"] else ""}>{escape(x)}</span>' for j, x in enumerate(o["flow"])) + '</span>'
     chips = '<span class="mchips">' + "".join(f'<span>{SVC[sl]["name"]}</span>' for sl, _ in d["inc"]) + '</span>'
-    tile = SOL_OBJ[o["slug"]] + f'<span class="tbadge">✓ {escape(o["flow"][-1])}</span><span class="tsample">Sample</span>'
+    tile = art(o["slug"]) + SOL_OBJ[o["slug"]] + f'<span class="tbadge">✓ {escape(o["flow"][-1])}</span><span class="tsample">Sample</span>'
     sols += feat(o["slug"], "sol", i, o["name"], o["problem"], tile, extra=flow_html + chips, body=f'''
 <div class="acc-col"><span class="meta">What's going wrong</span><p class="acc-p">{escape(d["why"])}</p>
 <span class="meta">How it works</span><ol class="acc-steps">{steps_html}</ol></div>
@@ -608,13 +631,13 @@ IND_DETAIL = {
 inds = ""
 for k, (slug, a, b, c, tasks, svcs) in enumerate(INDUSTRIES):
     svc_html = "".join(f'<a href="{x}.html"><b>{SVC[x]["name"]}</b><span>{escape(SVC[x]["line"])}</span><i aria-hidden="true">→</i></a>' for x in svcs)
-    inds += f'''<details class="acc icard" id="{slug}" name="ind"><summary><span class="ftile" style="--tint:{TINTS[k % len(TINTS)]}">{IND_OBJ[slug]}<span class="tbadge">✓ {escape(tasks[0])}</span></span><span class="itext"><b class="ititle">{b}</b><span class="fsub">{escape(c)}</span><span class="mchips">{"".join(f'<span>{SVC[x]["short"]}</span>' for x in svcs)}</span></span><span class="splus" aria-hidden="true"></span></summary>
+    inds += f'''<details class="acc icard" id="{slug}" name="ind"><summary><span class="ftile" data-tilt style="--tint:{TINTS[k % len(TINTS)]}">{art(slug)}{IND_OBJ[slug]}<span class="tbadge">✓ {escape(tasks[0])}</span></span><span class="itext"><b class="ititle">{b}</b><span class="fsub">{escape(c)}</span><span class="mchips">{"".join(f'<span>{SVC[x]["short"]}</span>' for x in svcs)}</span></span><span class="splus" aria-hidden="true"></span></summary>
 <div class="acc-body">''' + f'''
 <div class="acc-col"><span class="meta">The day-to-day</span><p class="acc-p">{escape(IND_DETAIL[slug])}</p>
 <span class="meta">What we could handle</span><ul class="acc-list">{"".join(f"<li>{escape(t)}</li>" for t in tasks)}</ul></div>
 <div class="acc-col"><span class="meta">Services that fit</span><div class="acc-inc">{svc_html}</div>
 <span class="meta">Sample solutions</span><div class="acc-inc">{"".join(f'<a href="solutions.html#{x["slug"]}"><b>{x["name"]}</b><span>{escape(x["problem"])}</span></a>' for x in SOLUTIONS if x["slug"] in IND_MORE[slug][0])}</div>
-<span class="meta">A question we often hear</span>{"".join(f'<p class="acc-p"><b>{escape(q)}</b> {escape(a)}</p>' for q,a in IND_MORE[slug][1])}</div></div></details>'''
+<span class="meta">A question we often hear</span>{"".join(f'<p class="acc-p"><b>{escape(q)}</b> {escape(a)}</p>' for q,a in IND_MORE[slug][1])}<a class="cta ghost sday" href="sample-{slug}.html">See a sample day <span aria-hidden="true">→</span></a></div></div></details>'''
 page("industries.html", f"Industries · {NAME}", "Businesses we can help.", "industries.html", f'''
 <section class="dhero ihero"><div class="wrap"><h1 class="h-xl cond">Who we <i>help</i></h1>
 <p class="lede">Small and mid-sized businesses where the day goes to calls, data entry and juggling tools. Find yours and open it to see what we would take on.</p></div></section>
@@ -632,15 +655,15 @@ page("about.html", f"About · {NAME}", "Who we are.", "about.html", f'''
 <p class="lede">For small and mid-sized businesses without an IT team. Agents, chatbots, call agents and the software around them, connected to the tools you already use.</p>
 <p class="meta">Based in the United States, working with businesses across the US.</p></div></section>
 <div class="wrap"><section class="sec"><div class="sec-top"><h2 class="h-lg cond">How we <i>think</i></h2></div>
-<div class="beliefs">{"".join(f'<div class="belief"><b>{t}</b><p>{d}</p></div>' for t,d in BELIEFS)}</div></section>
-<section class="sec" id="process"><div class="sec-top"><h2 class="h-lg cond">How a project <i>runs</i></h2><p class="aside">Five steps, short cycles and plain-English updates. Nothing is built until you have agreed the scope.</p></div>
+<div class="beliefs4">{"".join(f'<div class="belief4"><span class="pnum">0{k+1}</span><b>{t}</b><p>{d}</p></div>' for k,(t,d) in enumerate(BELIEFS))}</div></section>
+<section class="sec" id="process"><div class="sec-top"><h2 class="h-lg cond">How a project <i>runs</i></h2><p class="aside">Five steps. Nothing is built until you agree the scope. Open a step to see who does what.</p></div>
 {process_html()}</section>
-<section class="sec"><div class="sec-top"><h2 class="h-lg cond">What we <i>won't</i> do</h2></div>
-<div class="beliefs">{"".join(f'<div class="belief"><b>{t}</b><p>{d}</p></div>' for t,d in WONT)}</div></section>
+<section class="sec wont"><div class="sec-top"><h2 class="h-lg cond">What we <i>won't</i> do</h2></div>
+<ul class="wontl">{"".join(f'<li><b>{t}</b><span>{d}</span></li>' for t,d in WONT)}</ul></section>
 <section class="sec"><div class="sec-top"><h2 class="h-lg cond">Who's <i>behind it</i></h2></div>
 <div class="founder"><div class="fphoto ph" aria-label="Photo to come">Photo</div>
 <div><b class="ph">[NAME]</b><span class="meta ph">[ROLE]</span><p class="ph">[One or two lines on why you started this, in your own words.]</p></div></div>
-<p class="nextline">Want to talk it through? <a href="contact.html">Book a consultation</a>.</p></section></div>''')
+<p class="nextline">Want to talk it through? <a {BOOK_ATTR}>Book a consultation</a>.</p></section></div>''')
 
 faq = "".join(f'<h2>{g}</h2>' + "".join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q,a in items) for g,items in FAQ)
 page("faq.html", f"FAQ · {NAME}", "Common questions.", "faq.html", f'''
@@ -659,8 +682,34 @@ page("technical.html", f"Technical overview · {NAME}", "How we build agents, MC
 page("contact.html", f"Contact · {NAME}", "Book a consultation.", "contact.html", f'''
 <div class="wrap"><section class="phead"><div class="txt"><h1 class="h-xl cond">Let's <em>talk.</em></h1>
 <p class="lede">Tell us what eats your week. We'll suggest the first task worth handing off.</p>
-<div class="actions"><a class="cta" href="#contact">Book a consultation <span aria-hidden="true">→</span></a></div></div>
-<dl class="contact-list" id="contact"><dt>Email</dt><dd><span class="ph">[EMAIL]</span></dd><dt>Phone</dt><dd><span class="ph">[PHONE]</span></dd><dt>Booking</dt><dd><span class="ph">[BOOKING LINK]</span></dd><dt>Based in</dt><dd>United States</dd></dl>
+<div class="actions"><a class="cta" {BOOK_ATTR}>Book a consultation <span aria-hidden="true">→</span></a></div></div>
+<dl class="contact-list" id="contact"><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd><dt>Phone</dt><dd><a href="tel:{PHONE_TEL}">{PHONE}</a></dd><dt>Booking</dt><dd><a {BOOK_ATTR}>Pick a time on Google Calendar</a></dd><dt>Based in</dt><dd>United States</dd></dl>
 </section></div>''')
+
+# ---- sample scenario pages (one per industry; data in samples.py) ----
+from samples import SAMPLES
+for slug, d in SAMPLES.items():
+    nm = next(n for k,_,n,*_ in INDUSTRIES if k == slug)
+    mo = "".join(f'''<div class="mo"><div class="mo-time"><b>{t}</b><span>{ap}</span></div>
+<div class="mo-cards"><div class="mo-before"><span class="mo-tag">Before</span><h3>{h}</h3><p>{b}</p></div>
+<div class="mo-after"><span class="mo-tag on">With us</span><div class="mo-vis">{vis}</div><p>{a}</p></div></div></div>''' for t,ap,h,b,vis,a in d["moments"])
+    bld = "".join(f'<a class="sb-tile" href="{sv}.html">{icon(ic)}<b>{n}</b><p>{x}</p></a>' for sv,ic,n,x in d["build"])
+    facts = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a,b in d["facts"])
+    keep = "".join(f"<li>{k}</li>" for k in d["keep"])
+    start = "".join(f'<div class="ss"><b>{a}</b><p>{b}</p></div>' for a,b in d["start"])
+    note = f'<p class="sc-note">{d["note"]}</p>' if d["note"] else ""
+    others = "".join(f'<a href="sample-{k}.html">{n}</a>' for k,_,n,*_ in INDUSTRIES if k != slug)
+    page(f"sample-{slug}.html", f"Sample day: {nm} · {NAME}", f"A sample day at a {nm.lower()} business, before and with AI that does the work.", "industries.html", f'''
+<section class="sc-hero"><div class="wrap"><a class="sc-back" href="industries.html#{slug}">← {nm}</a>
+<span class="sc-badge">Sample scenario · not a real client</span>
+<h1 class="h-xl cond">{d["title"][0]} <i>{d["title"][1]}</i></h1>
+<p class="lede">{d["lede"]}</p><div class="sc-facts">{facts}</div></div></section>
+<div class="wrap">
+<section class="sec"><div class="sec-top"><h2 class="h-lg cond">The <i>day</i></h2><p class="aside">Five moments, before and with us. Scroll to see each one change.</p></div><div class="mos">{mo}</div></section>
+<section class="sec"><div class="sec-top"><h2 class="h-lg cond">What we\u2019d <i>build</i></h2></div><div class="sb">{bld}</div></section>
+<section class="sec sc-two"><div><h2 class="h-lg cond">Stays with <i>your team</i></h2><ul class="keep">{keep}</ul></div>
+<div><h2 class="h-lg cond">How we\u2019d <i>start</i></h2><div class="sts">{start}</div>{note}</div></section>
+<section class="sec sc-cta"><p>{d["cta"]}</p><a class="cta" {BOOK_ATTR}>Book a consultation <span aria-hidden="true">→</span></a></section>
+<nav class="sc-more" aria-label="Other sample days"><span class="meta">Other sample days</span>{others}</nav></div>''')
 
 print("built", len(list(OUT.glob("*.html"))), "pages")
