@@ -931,3 +931,9 @@ html.lenis,html.lenis body{height:auto}
 .shot .fart{position:absolute;z-index:1;width:46px;height:46px;padding:10px;left:14px;top:14px;color:#111;background:rgba(255,255,255,.8);border-radius:50%;box-shadow:0 6px 16px -8px rgba(0,0,0,.25);stroke-width:1.5}
 .shot .seam{padding:68px 18px 58px}
 .shot .seam .obj{max-width:100%}
+/* headline: a normal section now (Sairam: pinned exit looked patchy, too much space before and after) */
+.pin{height:auto!important}
+.pin-in{position:static!important;min-height:0!important;padding-block:clamp(40px,6vw,96px) clamp(24px,3vw,48px)}
+.hx-top{padding-block:clamp(20px,3vw,48px) 0}
+.big .ln > span{animation-play-state:paused}
+.pin.seen .big .ln > span{animation-play-state:running}
