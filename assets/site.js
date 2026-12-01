@@ -119,7 +119,7 @@ document.querySelectorAll('details.acc').forEach(d => d.addEventListener('toggle
   if (syncing) return;
   if (d.open && location.hash !== '#' + d.id) history.pushState(null, '', '#' + d.id);
   // a grid card grows to full width and can jump rows, so bring it back into view
-  if (d.open && d.classList.contains('icard')) d.scrollIntoView({ block: 'start', behavior: reducedMo ? 'auto' : 'smooth' });
+  if (d.open && d.classList.contains('icard')) window.lenis ? lenis.scrollTo(d, { offset: -90 }) : d.scrollIntoView({ block: 'start', behavior: reducedMo ? 'auto' : 'smooth' });
   else if (!d.open && location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search);
 }));
 addEventListener('popstate', () => syncFromHash(true));
@@ -273,4 +273,17 @@ if (!reducedMo && 'IntersectionObserver' in window) {
     el.style.transitionDelay = (Math.max(0, i) % 5 * 90) + 'ms';
     io.observe(el);
   }));
+}
+
+// ================= smooth scrolling (Lenis, self-hosted in assets/) =================
+if (!reducedMo && window.Lenis) {
+  window.lenis = new Lenis({ lerp: 0.1 });
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+  // same-page links glide instead of jumping
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    const el = a && a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1));
+    if (el && el.tagName !== 'DETAILS') { e.preventDefault(); lenis.scrollTo(el, { offset: -90 }); history.pushState(null, '', a.getAttribute('href')); }
+  });
 }

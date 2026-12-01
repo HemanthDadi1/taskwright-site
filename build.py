@@ -298,7 +298,7 @@ def footer():
 <nav aria-label="Services"><span class="meta">Services</span><a href="services.html">All services</a>{svc}</nav>
 <nav aria-label="Company"><span class="meta">Company</span><a href="solutions.html">Sample solutions</a><a href="industries.html">Industries</a><a href="process.html">How we work</a><a href="about.html">About</a></nav>
 <nav aria-label="Help"><span class="meta">Help</span><a href="faq.html">FAQ</a><a href="technical.html">Technical overview</a><a href="contact.html">Contact</a></nav>
-</div></footer><script src="assets/site.js"></script></body></html>'''
+</div></footer><script src="assets/lenis.min.js"></script><script src="assets/site.js"></script></body></html>'''
 def page(fn, title, desc, cur, body):
     (OUT/fn).write_text(head(title, desc)+header(cur)+body+footer(), encoding="utf-8")
 

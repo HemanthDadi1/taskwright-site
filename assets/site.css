@@ -743,3 +743,9 @@ body.dark{--bg:#161614;--ink:#ecebe6;--muted:#9b9b94;--line:#33332f;--tile:#1f1f
 .tool.ph{font-family:var(--mono);font-size:.8rem}
 @media (max-width:640px){.tgroup{grid-template-columns:1fr;gap:10px}}
 .tool.ph{outline:0;border:1.5px dashed var(--accent);padding:6px 14px;border-radius:999px}
+/* lenis smooth scroll (from lenis/dist/lenis.css) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-smooth iframe{pointer-events:none}
