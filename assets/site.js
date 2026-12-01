@@ -269,7 +269,7 @@ if (stepper) {
 if (!reducedMo && 'IntersectionObserver' in window) {
   const RV = [['.sec-top .h-lg', 'up'], ['.sec-top .aside', 'right'], ['.mcp', 'up'],
     ['.bx', 'pop'], ['.rowlink', 'left'], ['.faq details', 'up'], ['.st-tabs button', 'up'], ['.pin .feed', 'up'],
-    ['.shot .seam', 'pop'], ['.giant', 'up'], ['.band', 'tilt'], ['.tgrid > *', 'pop'], ['.grid3 > *', 'pop'], ['.acc:not(.icard)', 'up'], ['.steps > *', 'left'], ['.person', 'pop'], ['.phead .txt', 'left'], ['.hero-card', 'pop']];
+    ['.who .shot', 'flip3d'], ['.giant', 'up'], ['.band', 'tilt'], ['.tgrid > *', 'pop'], ['.grid3 > *', 'pop'], ['.acc:not(.icard)', 'up'], ['.steps > *', 'left'], ['.person', 'pop'], ['.phead .txt', 'left'], ['.hero-card', 'pop']];
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: '0px 0px -6% 0px', threshold: .12 });
   RV.forEach(([sel, kind]) => document.querySelectorAll(sel).forEach(el => {
     if (el.closest('.c3d')) return;

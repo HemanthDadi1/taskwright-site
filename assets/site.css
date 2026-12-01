@@ -946,3 +946,28 @@ html.lenis,html.lenis body{height:auto}
 .who .giant{display:none}
 @media (max-width:760px){.who .strew{grid-template-columns:repeat(2,minmax(0,1fr))}.who .shot:nth-child(3n+2){margin:0}.who .shot:nth-child(2n){margin-top:28px;margin-bottom:-28px}.who .shot .seam{aspect-ratio:4/5!important;padding:56px 10px 44px}}
 [data-tilt] .obj.chat{box-shadow:none}
+/* Who we help v3: bento, mixed sizes on one grid; cards flip up into place as they arrive */
+.who .strew{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(190px,17vw,270px);grid-auto-flow:dense}
+.who .shot,.who .shot:nth-child(3n+2){margin:0}
+.who .shot .seam{aspect-ratio:auto!important;height:100%;box-sizing:border-box}
+.who .s0{grid-column:span 2;grid-row:span 2}
+.who .s1{grid-row:span 1}
+.who .s2{grid-row:span 2}
+.who .s3{grid-column:span 1}
+.who .s4{grid-column:span 1}
+.who .s5{grid-column:span 3}
+.who .s0 .seam .obj{width:min(100%,380px);font-size:1.15em}
+.rv[data-rv="flip3d"]{transform-origin:50% 100%}
+.rv[data-rv="flip3d"]:not(.on){transform:perspective(1100px) rotateX(28deg) translateY(90px) scale(.94)}
+.who .strew > .shot:nth-child(2){transition-delay:.08s}.who .strew > .shot:nth-child(3){transition-delay:.16s}.who .strew > .shot:nth-child(4){transition-delay:.12s}.who .strew > .shot:nth-child(5){transition-delay:.2s}.who .strew > .shot:nth-child(6){transition-delay:.28s}
+@media (max-width:760px){.who .strew{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(220px,auto)}.who .s0,.who .s5{grid-column:span 2;grid-row:span 1}.who .s2{grid-row:span 1}.who .shot:nth-child(2n){margin:0}}
+/* moving strip where the giant word was */
+.marq{overflow:hidden;margin-top:clamp(28px,4vw,56px);padding-block:clamp(14px,2vw,24px);border-block:1px solid var(--line);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq-in{display:flex;width:max-content;animation:marq 48s linear infinite}
+.marq span{font:800 clamp(2rem,5.5vw,4.6rem)/1 var(--display);letter-spacing:-.04em;padding-inline:.45em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px currentColor;color:transparent}
+.marq span{-webkit-text-stroke-color:var(--ink)}
+.marq span:nth-child(3n+2){color:var(--accent);-webkit-text-stroke-color:transparent}
+.marq:hover .marq-in{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marq-in{animation:none}}
+.who .strew{padding-bottom:0}.who .marq{margin-top:clamp(36px,5vw,72px)}
