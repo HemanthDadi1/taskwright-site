@@ -858,3 +858,10 @@ html.lenis,html.lenis body{height:auto}
 /* pop-up sits above the pointer, so it never covers the row you're reading */
 @media (hover:hover) and (min-width:861px){.sprev,.sprev.flipx{width:210px;translate:-50% calc(-100% - 22px)}}
 @media (hover:hover) and (min-width:861px){.sprev,.sprev.flipx{top:8px;width:250px}.sprev .obj{max-width:220px}}
+/* phones: convex ring, seen from outside, so the front card is biggest and clearest (desktop keeps the concave view) */
+@media (max-width:760px){
+ .c3d{--persp:900px}
+ .c3d .ring{transform:translateZ(calc(-1 * var(--r))) rotateY(var(--rot,0deg))}
+ .c3d .ring .card{--w:66vw;transform:rotateY(calc(var(--i) * var(--step))) translateZ(var(--r));backface-visibility:hidden}
+ .c3d .mini{display:none}
+}
