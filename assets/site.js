@@ -289,3 +289,12 @@ if (!reducedMo && window.Lenis) {
     if (el && el.tagName !== 'DETAILS') { e.preventDefault(); lenis.scrollTo(el, { offset: -90 }); history.pushState(null, '', a.getAttribute('href')); }
   });
 }
+
+// opening screen: stretch the name to the full width of the page
+{
+  const nm = document.getElementById('hxname');
+  if (nm) {
+    const fit = () => { const box = nm.parentElement; nm.style.fontSize = '100px'; nm.style.fontSize = (100 * box.clientWidth / nm.scrollWidth) + 'px'; };
+    fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+  }
+}

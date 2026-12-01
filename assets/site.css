@@ -768,3 +768,32 @@ html.lenis,html.lenis body{height:auto}
 .hx-mark{bottom:calc(-.12em + var(--hx,0) * 40px)}
 .hx-line{max-width:36ch}
 @media (max-width:760px){.c3d{padding-bottom:20vw}}
+/* opening screen v2 (lenis-style layout): full-width name, wide subline, carousel in the middle, footer row with big buttons */
+.c3d{padding-bottom:clamp(16px,2.5vw,32px);align-content:start;grid-template-rows:auto 1fr auto}
+.hx-mark{display:none}
+.hx-top{display:block;padding-top:clamp(10px,1.6vw,24px);position:relative;z-index:1}
+.hx-name{margin:0;line-height:.8;white-space:nowrap;transform:translateY(calc(var(--hx,0) * -120px));opacity:calc(1 - var(--hx,0) * 1.4)}
+.hx-name span{display:inline-block;font:900 100px/.8 var(--display);font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase;letter-spacing:-.035em;color:var(--accent);padding-top:.04em}
+.hx-sub{margin:clamp(10px,1.4vw,20px) 0 0;text-align:right;font:800 clamp(1.6rem,4.2vw,4rem)/.9 var(--display);font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase;letter-spacing:-.01em;transform:translateY(calc(var(--hx,0) * -60px))}
+.c3d .ring .card{--w:clamp(200px,19vw,300px)}
+.c3d .carousel{margin-top:clamp(-60px,-4vw,-20px)}
+.c3d .cword{inset:30% 0 0}
+.c3d .word{font-size:clamp(2.6rem,7.5vw,7rem)}
+.c3d .ctrl{margin-top:0}
+.hx-foot{position:relative;z-index:6;display:grid;grid-template-columns:auto 1fr minmax(0,auto) minmax(0,auto);gap:clamp(14px,2.5vw,36px);align-items:center;margin-top:clamp(14px,2vw,24px)}
+.hx-scroll{margin:0;padding-left:14px;border-left:2px solid var(--accent);font:800 1rem/1.05 var(--display);font-stretch:75%;font-variation-settings:"wdth" 75;text-transform:uppercase;color:var(--ink)}
+.hx-foot .hx-tag{margin:0;display:block;font:600 .85rem/1.35 var(--body);text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+.hx-foot .hx-tag::before{display:none}
+.hx-btn{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;min-width:clamp(200px,22vw,320px);height:56px;border-radius:12px;background:var(--accent);color:#111;text-decoration:none;font:700 .9rem var(--body);text-transform:uppercase;letter-spacing:.02em;border:1px solid var(--accent);overflow:hidden;transition:transform .2s}
+.hx-btn i{height:100%;display:grid;place-items:center;background:#111;color:#f3f3f1;font-style:normal;font-size:1.3rem;border-radius:11px}
+.hx-btn span{text-align:center;padding-inline:12px}
+.hx-btn:hover{transform:translateY(-2px)}
+@media (max-width:900px){.hx-foot{grid-template-columns:1fr 1fr}.hx-btn{min-width:0}.hx-foot .hx-tag{text-align:right}}
+@media (max-width:520px){.hx-foot{grid-template-columns:1fr}.hx-foot .hx-tag{text-align:left}.hx-scroll{display:none}.c3d .ring .card{--w:62vw}}
+.c3d .carousel{margin-top:clamp(4px,1vw,12px)}
+.c3d .ring .card{--w:clamp(190px,16vw,260px)}
+.c3d .word{font-size:clamp(2.4rem,6vw,5.6rem)}
+.c3d .stage{height:calc(var(--h,440px) + 10px)}
+@media (max-width:520px){.c3d .ring .card{--w:60vw}}
+.c3d > *{min-width:0}.hx-name{overflow:hidden}
+@media (max-width:760px){.c3d .hint{display:none}}
