@@ -811,3 +811,17 @@ html.lenis,html.lenis body{height:auto}
 .c3d .carousel{align-self:center}
 .hx-top{padding-block:clamp(48px,7vw,110px) 0}
 .hx-name{transform:none}
+/* scroll-scrubbed: cards glide in from the sides, chatbot steps appear, agent steps light up; What changes flips card by card */
+#versus .vs:not(.do){translate:calc((1 - min(1, var(--p,1) * 2.2)) * -60px) 0;opacity:calc(.3 + min(1, var(--p,1) * 2.2) * .7)}
+#versus .vs.do{translate:calc((1 - min(1, var(--p,1) * 1.8)) * 60px) 0;opacity:calc(.3 + min(1, var(--p,1) * 1.8) * .7)}
+.vs li.sc{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.1,1)}
+.vs li.sc.in{opacity:1;transform:none}.vs li.sc.dead.in{opacity:.55}
+.vs .run li{transition:background .45s,border-color .45s,color .45s,transform .45s cubic-bezier(.2,.7,.1,1)}
+.vs .run li.on{transform:translateX(6px)}
+.ba2[data-state="scroll"] .bx .after,.ba2[data-state="scroll"] .bx.flip .before{opacity:0;transform:translateY(10px);pointer-events:none}
+.ba2[data-state="scroll"] .bx.flip .after{opacity:1;transform:none}
+.ba2[data-state="scroll"] .bx .t-after,.ba2[data-state="scroll"] .bx.flip .t-before{display:none}
+.ba2[data-state="scroll"] .bx.flip .t-after{display:inline}
+.ba2 .bx{transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.ba2[data-state="scroll"] .bx.flip{transform:translateY(-4px)}
+#changes .ba2{translate:0 calc((1 - min(1, var(--p,1) * 2)) * 50px)}

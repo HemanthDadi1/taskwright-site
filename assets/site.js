@@ -183,7 +183,7 @@ if (run) {
   };
   approve.addEventListener('click', () => { lis[3].classList.add('sent'); lis[3].querySelector('span').textContent = 'Approved by you. Quote sent ✓'; approve.hidden = true; });
   document.getElementById('replay').addEventListener('click', play);
-  inView(run, play);
+  if (reducedMo) inView(run, play);
 }
 
 // MCP demo: pick a tool, see the request go through the server and get logged
@@ -209,7 +209,7 @@ if (ba2) {
   let auto; // the intro flip must not undo the visitor's own choice
   sw.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { clearTimeout(auto); set(b.dataset.s); } });
   set('after');
-  if (!reducedMo) inView(ba2, () => { set('before'); auto = setTimeout(() => set('after'), 1400); });
+  window.baManual = () => auto === -1; sw.addEventListener('click', () => { auto = -1; });
 }
 
 // how we work: tabs with arrow-key support
@@ -263,7 +263,7 @@ if (stepper) {
 
 // ================= pop / slide reveals (all pages) =================
 if (!reducedMo && 'IntersectionObserver' in window) {
-  const RV = [['.sec-top .h-lg', 'up'], ['.sec-top .aside', 'right'], ['.vs:not(.do)', 'left'], ['.vs.do', 'right'], ['.mcp', 'up'],
+  const RV = [['.sec-top .h-lg', 'up'], ['.sec-top .aside', 'right'], ['.mcp', 'up'],
     ['.bx', 'pop'], ['.rowlink', 'left'], ['.faq details', 'up'], ['.st-tabs button', 'up'], ['.pin .feed', 'up'],
     ['.shot .seam', 'pop'], ['.giant', 'up'], ['.band', 'tilt'], ['.tgrid > *', 'pop'], ['.grid3 > *', 'pop'], ['.acc:not(.icard)', 'up'], ['.steps > *', 'left'], ['.person', 'pop'], ['.phead .txt', 'left'], ['.hero-card', 'pop']];
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: '0px 0px -6% 0px', threshold: .12 });
@@ -297,4 +297,33 @@ if (!reducedMo && window.Lenis) {
     const fit = () => { const box = nm.parentElement; nm.style.fontSize = '100px'; nm.style.fontSize = (100 * box.clientWidth / nm.scrollWidth) + 'px'; };
     fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
   }
+}
+
+// ================= scroll-scrubbed story: Answers vs. work, What changes =================
+// each section gets --p from 0 (top edge entering the bottom of the screen) to 1 (section centred), and its steps follow it both ways
+if (!reducedMo) {
+  const vs = document.getElementById('versus'), chg = document.getElementById('changes');
+  const bot = vs ? [...vs.querySelectorAll('.vs:not(.do) li')] : [], ag = vs ? [...vs.querySelectorAll('.vs.do .run li')] : [];
+  const bx = chg ? [...chg.querySelectorAll('.bx')] : [];
+  const prog = el => { const r = el.getBoundingClientRect(), vh = innerHeight; return Math.max(0, Math.min(1, (vh - r.top) / (vh * .5 + r.height * .5))); };
+  if (vs) { bot.forEach(l => l.classList.add('sc')); document.getElementById('replay').hidden = true; }
+  let ticking = false;
+  const scrub = () => {
+    ticking = false;
+    if (vs) {
+      const p = prog(vs); vs.style.setProperty('--p', p.toFixed(3));
+      bot.forEach((l, i) => l.classList.toggle('in', p > .15 + i * .1));
+      ag.forEach((l, i) => l.classList.toggle('on', p > .45 + i * .12));
+    }
+    if (chg && !window.baManual?.()) {
+      const p = prog(chg); chg.style.setProperty('--p', p.toFixed(3));
+      bx.forEach((b, i) => b.classList.toggle('flip', p > .45 + i * .12));
+      const all = p > .45 + (bx.length - 1) * .12;
+      document.getElementById('ba2').dataset.state = 'scroll';
+      const sw2 = chg.querySelector('.switch'); sw2.classList.toggle('after', all);
+      sw2.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === (all ? 'after' : 'before')));
+    }
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(scrub); } };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); scrub();
 }
