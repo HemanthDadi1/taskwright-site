@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MCP services · Taskwright</title><meta name="description" content="A standard way for AI to securely use your business tools.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,200..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css"></head><body><header class="top"><div class="wrap">
+<a class="logo" href="index.html"><i aria-hidden="true"></i>TASKWRIGHT</a>
+<div class="links"><a href="services.html" aria-current="page">Services</a><a href="solutions.html">Solutions</a><a href="industries.html">Industries</a><a href="about.html">About</a><a class="cta" href="contact.html">Book a consultation <span aria-hidden="true">→</span></a>
+<details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="services.html">Services</a><a href="solutions.html">Solutions</a><a href="industries.html">Industries</a><a href="about.html">About</a><a href="process.html">How we work</a><a href="faq.html">FAQ</a><a href="technical.html">Technical overview</a><a href="contact.html">Contact</a></nav></details></div></div></header><main>
+<div class="wrap"><section class="phead">
+<p class="crumbs meta"><a href="services.html">Services</a> / MCP services</p>
+<div class="txt"><h1 class="h-xl cond">MCP services</h1><p class="lede">A standard way for AI to securely use your business tools.</p>
+<div class="actions"><a class="cta" href="contact.html">Book a consultation <span aria-hidden="true">→</span></a><a class="cta ghost" href="#tech">Technical details</a></div></div>
+<div class="card hero-card"><canvas class="art" data-seed="7" aria-hidden="true"></canvas><div class="vis"><div class="stack" role="img" aria-label="An AI assistant connects through an MCP server to CRM, stock and accounting">
+  <div class="hot"><span>AI assistant</span><span>↓</span></div>
+  <div class="mid"><span>MCP server</span><span>auth · logs</span></div>
+  <div><span>CRM</span><span>Stock</span><span>Books</span></div></div></div></div>
+</section>
+<div style="padding-top:20px"><nav class="chips" aria-label="Services"><a class="chip" href="agentic-ai.html">Agents</a><a class="chip" href="mcp.html" aria-current="page">MCP</a><a class="chip" href="call-agents.html">Call agents</a><a class="chip" href="chatbots.html">Chatbots</a><a class="chip" href="pos.html">POS</a><a class="chip" href="web-apps.html">Web & apps</a></nav></div></div>
+
+<div class="wrap"><section class="sec">
+<div class="sec-top"><h2 class="h-lg cond">What it <i>handles</i></h2><p class="aside">MCP (Model Context Protocol) lets AI assistants work with your systems. We build the connection, decide what the AI can do, and log every action.</p></div>
+<div class="tgrid"><div><span class="tick" aria-hidden="true">✓</span><b>Look up customers</b><p>Ask your assistant about a customer and get the record from your CRM.</p></div><div><span class="tick" aria-hidden="true">✓</span><b>Check stock and orders</b><p>Live answers from your inventory and order systems.</p></div><div><span class="tick" aria-hidden="true">✓</span><b>Create tickets and tasks</b><p>Turn a conversation into a ticket or task in the right tool.</p></div><div><span class="tick" aria-hidden="true">✓</span><b>Pull reports</b><p>Query your database in plain English, with read-only access if you prefer.</p></div><div><span class="tick" aria-hidden="true">✓</span><b>Connect internal tools</b><p>Give AI access to the systems only your business uses.</p></div><div><span class="tick" aria-hidden="true">✓</span><b>Control access</b><p>Choose which people and which AI tools can use each connection.</p></div></div></section></div>
+
+<div class="wrap"><section class="sec">
+<div class="sec-top"><h2 class="h-lg cond">How it <i>works</i></h2></div>
+<ol class="how"><li><span>01</span>AI assistant asks</li><li><span>02</span>MCP server checks permission</li><li><span>03</span>Your tool responds</li><li><span>04</span>Action logged</li></ol>
+</section></div>
+
+<div class="wrap"><section class="sec">
+<div class="sec-top"><h2 class="h-lg cond">What you <i>get</i></h2><p class="aside">And what we need from you to get there.</p></div>
+<div class="split2"><div><span class="meta">At handover</span><ul class="plain"><li>MCP servers for the tools we agreed on</li><li>A permission list: who and which AI tools can use each one</li><li>Activity logs you can review</li><li>Setup notes for your IT person or developer</li></ul></div>
+<div><span class="meta">From you</span><ul class="plain"><li>A list of the tools you want AI to reach</li><li>Admin access, or someone who has it, for each tool</li><li>A decision on read-only versus write actions</li><li>Where it should run: your cloud or ours</li></ul></div></div></section></div>
+
+<div class="wrap"><section class="sec">
+<div class="sec-top"><h2 class="h-lg cond">Good <i>questions</i></h2></div>
+<div class="faq"><details name="sq"><summary>Do I need to understand MCP?</summary><p>No. It is the plumbing. You decide what the AI may see and do, and we build the rest.</p></details><details name="sq"><summary>Can AI see everything in our systems?</summary><p>Only what you allow. Each connection is limited per role, and read and write actions are separate.</p></details><details name="sq"><summary>Which AI assistants work with it?</summary><p>Assistants and agent tools that support MCP. We check yours during discovery.</p></details></div></section></div>
+
+<div class="wrap" id="tech"><section class="sec">
+<details class="tech"><summary><b>For technical teams</b><span class="meta">How it's built, in more detail</span></summary>
+<dl class="in"><div class="pair"><dt>What we build</dt><dd>Custom MCP servers for REST and GraphQL APIs, databases and internal tools.</dd></div><div class="pair"><dt>Authentication</dt><dd>OAuth 2.0 or API keys, with secrets kept out of prompts and code.</dd></div><div class="pair"><dt>Permissions</dt><dd>Tools exposed per role; read-only and write actions separated.</dd></div><div class="pair"><dt>Activity logs</dt><dd>Every request recorded with who, what and when.</dd></div><div class="pair"><dt>Compatibility</dt><dd>Works with AI assistants and agent frameworks that support MCP.</dd></div><div class="pair"><dt>Hosting</dt><dd>Run in your cloud account or managed by us.</dd></div></dl></details>
+<p class="nextline">Read the <a href="technical.html">full technical overview</a>, or go on to <a href="call-agents.html">Call agents</a>.</p>
+</section></div>
+</main><footer><div class="wrap">
+<div class="brand"><a class="logo" href="index.html"><i aria-hidden="true"></i>TASKWRIGHT</a><p class="meta" style="margin-top:10px">Based in the United States. © 2026. Taskwright is a working name.</p></div>
+<nav aria-label="Services"><span class="meta">Services</span><a href="services.html">All services</a><a href="agentic-ai.html">Agentic AI</a><a href="mcp.html">MCP services</a><a href="call-agents.html">Call agents</a><a href="chatbots.html">Dynamic chatbots</a><a href="pos.html">POS setup</a><a href="web-apps.html">Web & apps</a></nav>
+<nav aria-label="Company"><span class="meta">Company</span><a href="solutions.html">Sample solutions</a><a href="industries.html">Industries</a><a href="process.html">How we work</a><a href="about.html">About</a></nav>
+<nav aria-label="Help"><span class="meta">Help</span><a href="faq.html">FAQ</a><a href="technical.html">Technical overview</a><a href="contact.html">Contact</a></nav>
+</div></footer><script src="assets/site.js"></script></body></html>
