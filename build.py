@@ -252,6 +252,24 @@ STEPS = [("Discover","We learn how your business runs and where time is lost."),
  ("Build","We develop in short cycles and show you working demos."),
  ("Launch","We test, deploy and train your team."),
  ("Support","We monitor, fix and improve as your needs change.")]
+STEP_DETAIL = [
+ (["Short calls with you and the people who do the work","A look at the tools you use today and where time goes","A ranked list of tasks worth handing off"],
+  ["Walk us through a normal week","Share access or screenshots of the tools involved"]),
+ (["A map of the workflow, step by step, with who approves what","A written scope: what we build first, what comes later","Rules for what the AI may and may not do"],
+  ["Review the map and the scope","Decide the approval points"]),
+ (["Work in short cycles, each ending in a demo","Connect your tools with limited, logged access","Test against real examples of your work"],
+  ["Watch the demos and tell us what's off","Send real examples to test with"]),
+ (["Final testing with your team","Go-live, often starting with one task or one location","Training and a short how-to guide"],
+  ["Pick the go-live date","Have the team try it with us"]),
+ (["Watch how it runs and fix what breaks","Review questions it couldn't handle and improve it","Add the next task when you're ready"],
+  ["Tell us when something changes in your business","Decide what to hand off next"]),
+]
+def process_html():
+    rows = "".join(f'''<div class="pstep"><span class="pnum">0{i+1}</span><div class="phead2"><h3>{t}</h3><p>{escape(d)}</p></div>
+<div class="pcols"><div><span class="meta">What we do</span><ul class="plain">{"".join(f"<li>{escape(x)}</li>" for x in we)}</ul></div>
+<div><span class="meta">What you do</span><ul class="plain">{"".join(f"<li>{escape(x)}</li>" for x in you)}</ul></div>
+<div><span class="meta">You get</span><p class="pget">{escape(g[0].upper()+g[1:])}.</p></div></div></div>''' for i,((t,d),g,(we,you)) in enumerate(zip(STEPS,STEP_GETS,STEP_DETAIL)))
+    return f'<div class="process">{rows}</div>'
 FAQ = [("Getting started",[
   ("Do I need to be technical to work with you?","No. We explain everything in plain English, handle the setup, and train your team."),
   ("Where do we start?","With a consultation. We look at how your business runs and suggest the first task worth automating."),
@@ -371,7 +389,7 @@ page("index.html", f"{NAME} — AI that does the work", "AI agents, MCP, call ag
 </div>
 </section></div>
 
-<div class="wrap"><section class="sec" id="changes">
+<div class="chg-pin" id="chgpin"><div class="wrap chg-stick"><section class="sec" id="changes">
 <div class="sec-top"><h2 class="h-lg cond" data-speed=".06">What <i>changes</i></h2>
  <div class="switch" role="group" aria-label="Show before or after"><button type="button" data-s="before" aria-pressed="false">Before</button><button type="button" data-s="after" aria-pressed="true">With us</button><i aria-hidden="true"></i></div></div>
 <div class="ba2" data-state="after" id="ba2">
@@ -388,7 +406,7 @@ page("index.html", f"{NAME} — AI that does the work", "AI agents, MCP, call ag
   <div class="st after"><div class="kv"><span>POS</span><b>12</b></div><div class="kv"><span>Spreadsheet</span><b class="good">12</b></div><div class="kv"><span>Website</span><b class="good">12 ✓</b></div></div></div>
   <b><span class="t-before">Numbers that never match</span><span class="t-after">One set of numbers</span></b><span class="go">How POS setup works</span></a>
 </div>
-</section></div>
+</section></div></div>
 
 <section class="who" data-tone="dark" aria-labelledby="who-h"><div class="wrap">
 <div class="sec-top"><h2 class="h-lg cond" id="who-h" data-speed=".06">Who we <i>help</i></h2><p class="aside">Small and mid-sized businesses where the day goes to calls, data entry and juggling tools. <a href="industries.html">See every industry</a></p></div>
@@ -603,7 +621,7 @@ steps = "".join(f'<div class="stp"><h3>{t}</h3><p>{d}</p></div>' for t,d in STEP
 page("process.html", f"How we work · {NAME}", "Discover, design, build, launch, support.", "process.html", f'''
 <div class="wrap"><section class="phead solo"><div class="txt"><h1 class="h-xl cond">How we work</h1>
 <p class="lede">Short cycles, regular demos and plain-English updates.</p></div></section>
-<section class="sec" style="padding-top:40px"><div class="steps">{steps}</div></section></div>''')
+<section class="sec" style="padding-top:40px">{process_html()}</section></div>''')
 
 BELIEFS = [("Problem first.","We start with what eats your week, then choose the technology. Sometimes the answer is smaller than you expect."),
  ("You stay in charge.","Our agents ask before anything important goes out: a quote, a refund, an email to a customer."),
@@ -615,8 +633,8 @@ page("about.html", f"About · {NAME}", "Who we are.", "about.html", f'''
 <p class="meta">Based in the United States, working with businesses across the US.</p></div></section>
 <div class="wrap"><section class="sec"><div class="sec-top"><h2 class="h-lg cond">How we <i>think</i></h2></div>
 <div class="beliefs">{"".join(f'<div class="belief"><b>{t}</b><p>{d}</p></div>' for t,d in BELIEFS)}</div></section>
-<section class="sec"><div class="sec-top"><h2 class="h-lg cond">How a project <i>runs</i></h2><p class="aside">Short cycles and plain-English updates. <a href="process.html">The full process</a></p></div>
-<ol class="how long">{"".join(f'<li><span>{i+1:02d}</span><b>{t}</b>{escape(d)} You get {escape(g)}.</li>' for i,((t,d),g) in enumerate(zip(STEPS,STEP_GETS)))}</ol></section>
+<section class="sec"><div class="sec-top"><h2 class="h-lg cond">How a project <i>runs</i></h2><p class="aside">Five steps, short cycles and plain-English updates. Nothing is built until you have agreed the scope.</p></div>
+{process_html()}</section>
 <section class="sec"><div class="sec-top"><h2 class="h-lg cond">What we <i>won't</i> do</h2></div>
 <div class="beliefs">{"".join(f'<div class="belief"><b>{t}</b><p>{d}</p></div>' for t,d in WONT)}</div></section>
 <section class="sec"><div class="sec-top"><h2 class="h-lg cond">Who's <i>behind it</i></h2></div>

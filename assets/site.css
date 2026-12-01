@@ -825,3 +825,15 @@ html.lenis,html.lenis body{height:auto}
 .ba2 .bx{transition:transform .5s cubic-bezier(.2,.7,.1,1)}
 .ba2[data-state="scroll"] .bx.flip{transform:translateY(-4px)}
 #changes .ba2{translate:0 calc((1 - min(1, var(--p,1) * 2)) * 50px)}
+/* full process (About and How we work) */
+.process{border-top:1px solid var(--ink)}
+.pstep{display:grid;grid-template-columns:clamp(56px,8vw,110px) minmax(0,1fr);gap:8px 24px;padding:clamp(22px,3vw,36px) 0;border-bottom:1px solid var(--line)}
+.pnum{font:300 italic clamp(2rem,4vw,3.4rem)/1 var(--display);color:var(--accent)}
+.phead2 h3{margin:0;font:800 clamp(1.5rem,2.6vw,2.2rem)/1 var(--display);letter-spacing:-.03em}
+.phead2 p{margin:8px 0 0;color:var(--muted);font-size:1.05rem;max-width:52ch}
+.pcols{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px;margin-top:14px}
+.pcols .plain{margin-top:6px}.pcols .plain li{padding:9px 0;font-size:.98rem}
+.pget{margin:12px 0 0;font-weight:600}
+@media (max-width:760px){.pstep{grid-template-columns:1fr}.pcols{grid-column:1;grid-template-columns:1fr;gap:14px}}
+/* What changes: held on screen (desktop) while the cards flip one by one */
+@media (min-width:861px){.chg-pin{height:230vh}.chg-stick{position:sticky;top:calc(var(--hdr,68px) + 8px)}}

@@ -316,9 +316,15 @@ if (!reducedMo) {
       ag.forEach((l, i) => l.classList.toggle('on', p > .45 + i * .12));
     }
     if (chg && !window.baManual?.()) {
-      const p = prog(chg); chg.style.setProperty('--p', p.toFixed(3));
-      bx.forEach((b, i) => b.classList.toggle('flip', p > .45 + i * .12));
-      const all = p > .45 + (bx.length - 1) * .12;
+      chg.style.setProperty('--p', prog(chg).toFixed(3));
+      // desktop: the section is held on screen, flips follow how far you've scrolled through the hold;
+      // phones: each card flips once it reaches the upper part of the screen, after its Before has been in view
+      const pin = document.getElementById('chgpin'), held = pin.offsetHeight > chg.offsetHeight + 50;
+      let flips;
+      if (held) { const r = pin.getBoundingClientRect(), t = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))); flips = bx.map((b, i) => t > .2 + i * .22); }
+      else flips = bx.map(b => { const r = b.getBoundingClientRect(); return r.top + r.height / 2 < innerHeight * .35; });
+      bx.forEach((b, i) => b.classList.toggle('flip', flips[i]));
+      const all = flips.every(Boolean);
       document.getElementById('ba2').dataset.state = 'scroll';
       const sw2 = chg.querySelector('.switch'); sw2.classList.toggle('after', all);
       sw2.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === (all ? 'after' : 'before')));
