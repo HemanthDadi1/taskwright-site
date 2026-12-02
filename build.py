@@ -659,10 +659,7 @@ page("about.html", f"About · {NAME}", "Who we are.", "about.html", f'''
 <section class="sec" id="process"><div class="sec-top"><h2 class="h-lg cond">How a project <i>runs</i></h2><p class="aside">Five steps. Nothing is built until you agree the scope. Open a step to see who does what.</p></div>
 {process_html()}</section>
 <section class="sec wont"><div class="sec-top"><h2 class="h-lg cond">What we <i>won't</i> do</h2></div>
-<ul class="wontl">{"".join(f'<li><b>{t}</b><span>{d}</span></li>' for t,d in WONT)}</ul></section>
-<section class="sec"><div class="sec-top"><h2 class="h-lg cond">Who's <i>behind it</i></h2></div>
-<div class="founder"><div class="fphoto ph" aria-label="Photo to come">Photo</div>
-<div><b class="ph">[NAME]</b><span class="meta ph">[ROLE]</span><p class="ph">[One or two lines on why you started this, in your own words.]</p></div></div>
+<ul class="wontl">{"".join(f'<li><b>{t}</b><span>{d}</span></li>' for t,d in WONT)}</ul>
 <p class="nextline">Want to talk it through? <a {BOOK_ATTR}>Book a consultation</a>.</p></section></div>''')
 
 faq = "".join(f'<h2>{g}</h2>' + "".join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q,a in items) for g,items in FAQ)

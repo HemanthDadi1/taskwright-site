@@ -409,5 +409,3 @@ document.querySelectorAll('.who .strew > .shot').forEach(c => {
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   addEventListener('scroll', close, { passive: true });
 }
-// rotate the three workflow-trace routes across card backgrounds
-document.querySelectorAll('.ftile,.shot .seam,.sprev').forEach((e, i) => e.style.setProperty('--flow', `var(--flow${i % 3})`));
